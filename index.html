@@ -232,6 +232,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <button class="tab" id="tab-game" data-t="play"></button>
   <button class="tab" id="openW" data-t="openW"></button>
   <div class="vol"><button class="ctl" id="mute" aria-label="Volume">🔊</button><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"></div>
+  <button class="ctl" id="newGame" data-t="newGame"></button>
   <button class="ctl" id="help" aria-label="?" style="min-width:48px;padding:0;font-size:22px">❓</button>
   <button class="ctl" id="fs" data-t="fs"></button>
 </nav>
@@ -246,14 +247,10 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
       <label class="f"><span data-t="nTeams"></span><select id="nTeams"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
       <label class="f"><span data-t="pts"></span><select id="pts"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
       <label class="f"><span data-t="timer"></span><select id="timer"></select></label>
-      <button class="ctl" id="newGame" data-t="newGame"></button>
     </div>
     <div class="fx">
       <label class="chk"><input type="checkbox" id="music"><span data-t="music"></span></label>
       <button class="ctl" id="testMusic" data-t="testMusic"></button>
-      <label class="chk"><input type="checkbox" id="voice"><span data-t="voice"></span></label>
-      <button class="ctl" id="testVoice" data-t="testVoice"></button>
-      <span class="vst" id="vst"></span>
     </div>
   </div>
   <div class="card">
@@ -340,7 +337,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 const TIMES=[0,5,10,15,20,30,45,60,90,120];
 const L={
 fr:{title:'Le grand quiz',setup:'Préparer',play:'Jouer',fs:'⛶ Plein écran',teams:'Les équipes',team:'Équipe',pts:'Points par bonne réponse',timer:'Temps de vote',noTimer:'Pas de chrono',sec:'s',min:'min',
-newGame:'Nouvelle partie (scores à zéro)',questions:'Les questions',bulk:"🎬 Choisir tous les films d'un coup",addQ:'+ Ajouter une question',
+newGame:'🔄 Nouvelle partie',questions:'Les questions',bulk:"🎬 Choisir tous les films d'un coup",addQ:'+ Ajouter une question',
 note:"« D'un coup » : les films sont rangés dans l'ordre alphabétique de leur nom (nommez-les 01, 02, 03…) et attribués aux questions 1, 2, 3… Vous pouvez aussi choisir le film de chaque question une par une.",
 toGame:'Lancer le jeu →',question:'Question',sFilm:'1 · Film',sVote:'2 · Vote',sReveal:'3 · Réponse',undo:'↶ Annuler',prevQ:'← Précédente',nextQ:'Suivante →',
 final:'Classement final',backGame:'← Revenir au jeu',replay:'Rejouer',no:'Non',qPh:'Ex. : Dans quelle ville se passe ce film ?',ans:'Réponse',card:'Carton',
@@ -352,7 +349,7 @@ lab:['A','B'],labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'To
 askReset:'Remettre tous les scores à zéro et recommencer à la question 1 ?',yesReset:'Oui, recommencer',askDel:i=>`Supprimer la question ${i} ?`,del:'Supprimer',
 askReplay:'Remettre les scores à zéro et rejouer depuis la question 1 ?',nq:'Nombre de questions',askCut:k=>`Supprimer les ${k} dernières questions ?`,stopL:'Arrêter le film à (min:s)',stopBtn:'⏹ Arrêter le film ici',stopped:t=>'arrêt à '+t,seeRest:'▶ Voir la suite du film',welcome:'Écran d’accueil',wT:'Titre',wA:'Grand chiffre',wS:'Sous-titre',wPrev:'👀 Voir l’accueil',start:'C’est parti ! →',openW:'🕎 Accueil',music:'Musique de suspense avant la question',testMusic:'🎵 Écouter',voice:'Lire la question à voix haute',testVoice:'🔊 Tester la voix',voiceOk:n=>'Voix trouvée : '+n,voiceNo:"Aucune voix française n'est installée sur cet ordinateur.",audBtn:'🎤 Enregistrement',noAud:'Pas d’enregistrement',bulkA:'🎤 Choisir tous les enregistrements d’un coup',sample:'Question numéro un. Êtes-vous prêts ?',reread:'🔊 Relire la question',getReady:'Préparez vos cartons…',num:'numéro',pvBtn:'📍 Régler le moment clé',pvTitle:i=>`Question ${i} : mettez le film sur pause au bon moment, puis cliquez sur « Marquer ».`,pvTest:'⏪ Tester (5 s avant)',pvClear:'Effacer le moment',noMark:'Pas encore de moment clé.',playVid:'▶ Lancer le film',mark:'Moment clé (min:s)',markPh:'ex. 1:52',markBtn:'📍 Marquer ce moment',marked:t=>'Moment clé : '+t,replayMark:'⏪ Revoir le moment (5 s avant)',backQ:'Retour à la question →',backup:'Sauvegarde',save:'💾 Sauvegarder les questions',restore:'📥 Restaurer',bkNote:"La sauvegarde contient les questions, les réponses, les équipes et les réglages. Les films ne sont pas inclus : gardez-les dans un dossier.",copy:'Copier',close:'Fermer',bkTitle:'Texte de sauvegarde',bkHint:'Copiez ce texte et gardez-le dans un mail ou un document.',copied:'Copié ! Collez-le dans un mail ou un document.',copyFail:'Sélectionnez le texte et copiez-le (Ctrl+C).',rsTitle:'Restaurer une sauvegarde',rsHint:'Collez le texte de sauvegarde ci-dessous, puis cliquez sur Restaurer. Les questions actuelles seront remplacées.',bad:"Ce texte n'est pas une sauvegarde valide.",restored:n=>`${n} questions restaurées.`,other:'עברית'},
 he:{title:'החידון הגדול',setup:'הכנה',play:'משחק',fs:'⛶ מסך מלא',teams:'הקבוצות',team:'קבוצה',pts:'נקודות לתשובה נכונה',timer:'זמן הצבעה',noTimer:'ללא שעון',sec:'שנ׳',min:'דק׳',
-newGame:'משחק חדש (איפוס ניקוד)',questions:'השאלות',bulk:'🎬 בחירת כל הסרטונים בבת אחת',addQ:'+ הוספת שאלה',
+newGame:'🔄 משחק חדש',questions:'השאלות',bulk:'🎬 בחירת כל הסרטונים בבת אחת',addQ:'+ הוספת שאלה',
 note:'„בבת אחת": הסרטונים והתמונות ממוינים לפי סדר השמות שלהם (קראו להם 01, 02, 03…) ומשויכים לשאלות 1, 2, 3… אפשר גם לבחור סרטון לכל שאלה בנפרד.',
 toGame:'התחלת המשחק ←',question:'שאלה',sFilm:'1 · סרטון',sVote:'2 · הצבעה',sReveal:'3 · תשובה',undo:'↷ ביטול',prevQ:'→ הקודמת',nextQ:'הבאה ←',
 final:'הדירוג הסופי',backGame:'חזרה למשחק →',replay:'משחק חוזר',no:'לא',qPh:'לדוגמה: באיזו עיר מתרחש הסרט?',ans:'תשובה',card:'שלט',
@@ -429,14 +426,14 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <h3>▶️ במהלך המשחק</h3><ol>
 <li><b>🕎 מסך פתיחה</b> עם מוזיקה → <b>🕯️ שאלת ניסיון</b> או <b>מתחילים!</b></li>
 <li><b>1 · סרטון</b>: לוחצים ▶ – הסרטון במסך מלא ונעצר לבד בנקודת העצירה.</li>
-<li><b>2 · הצבעה</b>: סביבון, מוזיקה, השאלה מוקראת והשעון רץ. הקבוצות מרימות שלט; לוחצים <b>א</b> או <b>ב</b> מתחת לכל קבוצה.</li>
+<li><b>2 · הצבעה</b>: סביבון, מוזיקה, השאלה מופיעה והשעון רץ. הקבוצות מרימות שלט; לוחצים <b>א</b> או <b>ב</b> מתחת לכל קבוצה.</li>
 <li><b>3 · תשובה</b>: „חשיפת התשובה הנכונה” – מתח, תרועה והנקודות מתווספות.</li>
 <li><b>לראות את ההמשך</b> מראה את סוף הסרטון; „השאלה הבאה” ממשיך. אחרי השאלה האחרונה – הדירוג הסופי 🏆.</li></ol>
 <h3>🧭 כפתורים שימושיים</h3><ul>
 <li><b>→ הקודמת / הבאה ←</b>: מעבר בין שאלות. אפשר ללחוץ גם על השלבים 1·2·3.</li>
 <li><b>↷ ביטול</b>: מבטל את הפעולה האחרונה. אפשר גם ללחוץ על האות השנייה כדי לתקן קבוצה.</li>
 <li><b>🔊</b> עוצמת קול / השתקה, <b>⛶</b> מסך מלא, <b>Esc</b> יוצא מהסרטון.</li>
-<li><b>משחק חדש</b> (בהכנה) מאפס את הניקוד ושומר את השאלות.</li></ul>
+<li><b>🔄 משחק חדש</b> (בסרגל העליון) מאפס את הניקוד וחוזר לשאלה 1; השאלות נשמרות.</li></ul>
 <h3>💡 טיפים</h3><ul><li>להכין הכול <b>באותו מחשב ובאותו דפדפן</b> של המשחק.</li><li>לעשות סיבוב ניסיון לפני האירוע.</li></ul>`},fr:{t:'❓ Mode d’emploi',b:`<h3>🎯 Le principe</h3><p>Pour chaque question : on regarde le film, les équipes lèvent le carton <b>א</b> ou <b>ב</b>, vous notez la réponse de chaque équipe, puis vous révélez la bonne réponse. Bonne réponse = points.</p>
 <h3>🛠️ Préparer (onglet « הכנה »)</h3><ol>
 <li><b>Équipes</b> : nombre (2 à 10), noms, points par bonne réponse, temps de vote.</li>
@@ -455,14 +452,14 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <h3>▶️ Pendant le jeu</h3><ol>
 <li><b>🕎 Écran d’ouverture</b> en musique → <b>🕯️ Question d’essai</b> ou <b>C’est parti !</b></li>
 <li><b>1 · Film</b> : cliquez ▶, le film passe en plein écran et s’arrête seul au point d’arrêt.</li>
-<li><b>2 · Vote</b> : toupie, musique, question lue, chrono. Les équipes lèvent leur carton ; cliquez <b>א</b> ou <b>ב</b> sous chaque équipe.</li>
+<li><b>2 · Vote</b> : toupie, musique, question, chrono. Les équipes lèvent leur carton ; cliquez <b>א</b> ou <b>ב</b> sous chaque équipe.</li>
 <li><b>3 · Réponse</b> : « Révéler la bonne réponse » – suspense, fanfare, les points s’ajoutent.</li>
 <li><b>Voir la suite</b> montre la fin du film ; « Question suivante » continue. Après la dernière : le classement final 🏆.</li></ol>
 <h3>🧭 Boutons utiles</h3><ul>
 <li><b>Précédente / Suivante</b> : changer de question. On peut aussi cliquer sur les étapes 1·2·3.</li>
 <li><b>↷ Annuler</b> : défait la dernière action. Pour corriger une équipe, cliquez simplement l’autre lettre.</li>
 <li><b>🔊</b> volume / muet, <b>⛶</b> plein écran, <b>Échap</b> sort du film.</li>
-<li><b>Nouvelle partie</b> (dans la préparation) remet les scores à zéro et garde les questions.</li></ul>
+<li><b>🔄 Nouvelle partie</b> (barre du haut) remet les scores à zéro et revient à la question 1 ; les questions sont gardées.</li></ul>
 <h3>💡 Conseils</h3><ul><li>Tout préparer <b>sur le même ordinateur et le même navigateur</b> que le jeu.</li><li>Faire une partie d’essai avant la fête.</li></ul>`}};
 function openHelp(l){const h=HELP[l];$('hpT').textContent=h.t;const b=$('hpBody');b.innerHTML=h.b;b.dir=l==='he'?'rtl':'ltr';b.scrollTop=0;
   $('hpHe').classList.toggle('on',l==='he');$('hpFr').classList.toggle('on',l==='fr');$('hp').classList.add('show')}
@@ -488,7 +485,7 @@ function renderSetup(){
   $('nTeams').value=String(st.teams.length);applyN();phInfo();
   $('nAns').value=String(NQ());$('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
   $('teamNames').innerHTML=st.teams.map((t,i)=>`<label class="f">${T.team} ${i+1}<input data-team="${i}" style="--c:${COLORS[i]}" value="${esc(t.name)}"></label>`).join('');
-  $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;$('voice').checked=st.voice;
+  $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;
   const card=(q,i,tr)=>`<div class="qc${tr?' trialc':''}" data-id="${q.id}">
     <div class="num">${tr?'0':i+1}${tr?`<small>${T.trial}</small>`:''}</div>
     <div class="qgrid">
@@ -675,16 +672,14 @@ function sparks(n){let h='';for(let i=0;i<n;i++){const sz=4+Math.random()*7;
 const synth=window.speechSynthesis||null;
 function voice(){if(!synth)return null;const vs=synth.getVoices()||[];const want=st.lang==='he'?/^(he|iw)/i:/^fr/i;
   return vs.find(v=>want.test(v.lang)&&/natural|online|google/i.test(v.name))||vs.find(v=>want.test(v.lang))||null}
-try{synth&&synth.getVoices();if(synth)synth.onvoiceschanged=()=>{if(st.view==='setup')voiceStatus()}}catch(e){}
+
 function say(text,done,onB){let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};
   try{const v=voice();if(!synth||!v){end();return false}synth.cancel();
     const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.92;u.volume=gv();u.onend=end;u.onerror=end;if(onB)u.onboundary=onB;
     synth.speak(u);later(end,Math.max(5000,text.length*130));return true}catch(e){end();return false}}
 function voiceStatus(){const v=voice(),el=$('vst');el.textContent=v?T.voiceOk(v.name):T.voiceNo;el.className='vst '+(v?'ok':'ko')}
 $('music').onchange=e=>{st.music=e.target.checked;save()};
-$('voice').onchange=e=>{st.voice=e.target.checked;save()};
 $('testMusic').onclick=()=>jingle();
-$('testVoice').onclick=()=>{voiceStatus();say(T.sample)};
 /* admin : régler le moment clé */
 let pvQ=null;
 function pvInfo(){$('pvInfo').textContent=(pvQ.mark!=null?T.marked(fmt(pvQ.mark)):T.noMark)+(pvQ.stop!=null?' · '+T.stopped(fmt(pvQ.stop)):'')}
@@ -731,7 +726,7 @@ $('bulk').onchange=e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCom
 $('bulkA')&&($('bulkA').onchange=e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   while(st.questions.length<fs.length)st.questions.push(newQ());
   fs.forEach((f,i)=>putAud(st.questions[i].id,f));e.target.value='';save();renderSetup()});
-$('newGame').onclick=()=>ask(T.askReset,T.yesReset,reset);
+$('newGame').onclick=()=>ask(T.askReset,T.yesReset,()=>{reset();if(st.view==='setup')renderSetup();else show('game')});
 $('toGame').onclick=()=>show('welcome');
 function reset(){snap();st.cur=0;st.phase='film';st.ans={};st.rev={};save()}
 
@@ -805,7 +800,6 @@ function renderStage(q){clearTimer();const s=$('stage');
       ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<div class="opt o${k}${cls(k)}" style="--k:${k-1}"><span class="big"><small>${T.ans}</small><b class="L${k}">${LB(k)}</b></span><span class="t" dir="auto">${esc(AQ(q,k))}</span></div>`).join('')}
     </div>
     <div class="acts">
-      ${st.voice?`<button class="ctl" id="reread">${rev?T.readAns:T.reread}</button>`:''}
       ${vids[q.id]?`<button class="ctl" id="again">${vids[q.id].img?T.againImg:T.again}</button>`:''}
       ${vids[q.id]&&!vids[q.id].img&&q.mark!=null?`<button class="ctl" id="againMark">${T.replayMark}</button>`:''}
       ${rev&&vids[q.id]&&!vids[q.id].img&&q.stop!=null?`<button class="ctl" id="seeRest">${T.seeRest}</button>`:''}
@@ -827,7 +821,7 @@ function renderStage(q){clearTimer();const s=$('stage');
     spinDreidel(P);
     later(()=>{const ov=$('intro');if(ov)ov.classList.add('pop')},P);
     later(()=>{const ov=$('intro');if(ov)ov.remove();s.classList.remove('pre');s.classList.add('anim');
-      later(()=>{if(st.voice)speakQ(q,startVote);else startVote()},1400)},P+1700)}
+      later(()=>startVote(),1400)},P+1700)}
   else if(!rev)startVote();
 }
 function scoreOf(i){return st.questions.reduce((s,q)=>s+(st.rev[q.id]&&st.ans[q.id]&&st.ans[q.id][i]===q.good?st.pts:0),0)}
