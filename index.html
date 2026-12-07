@@ -760,6 +760,7 @@ function theatre(s){s.classList.add('theatre');try{const d=document;if(!d.fullsc
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=$('stage');if(s)s.classList.remove('theatre')}});
 function renderStage(q){clearTimer();const s=$('stage');
   if(st.phase==='film'){const v=vids[q.id];const rp=replay;replay=null;
+    if(!v){intro=!rp;phase(rp?rp.back:'vote');return}
     const backLbl=rp?T.backQ:T.toVote,goBack=()=>{if(!rp)intro=true;phase(rp?rp.back:'vote');if(rp&&rp.back==='reveal'&&st.music&&!loopT)afterMusic()};
     s.innerHTML=v?`<div class="vwrap"><video id="vid" src="${v.url}" controls playsinline preload="metadata"></video>${rp?'':`<button class="playbig" id="playBig">${T.playVid}</button>`}<button class="thx" id="thx" aria-label="✕">✕</button></div>
       <div class="acts"><button class="main" id="toVote">${backLbl}</button></div>`
