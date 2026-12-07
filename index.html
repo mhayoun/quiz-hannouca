@@ -126,6 +126,9 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .podium{max-width:900px;margin:10px auto;padding:0 max(3vw,16px) 40px}
 .podium h2{font-size:clamp(34px,5vw,64px);line-height:1.05;text-align:center;margin:10px 0 24px}
 .pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--panel);border-radius:20px;border-inline-start:16px solid var(--c);padding:12px 22px;margin-bottom:12px;font-size:clamp(22px,2.6vw,36px);font-weight:800}
+.fdance{position:fixed;inset-inline:0;bottom:0;height:clamp(90px,16vh,170px);display:flex;justify-content:center;gap:clamp(2px,1.6vw,26px);pointer-events:none;z-index:1;opacity:0;transition:opacity 1s}
+.fdance.on{opacity:1;animation:hora 2.5s ease-in-out infinite alternate}
+#v-final .podium{position:relative;z-index:2;padding-bottom:clamp(110px,18vh,190px)}
 .pl{transition:opacity .6s,transform .6s}.pl.hid{opacity:0;transform:translateY(24px) scale(.96);pointer-events:none}
 .pl.first:not(.hid){animation:popIn .8s both}
 #v-final{position:relative;overflow:hidden}.conf{position:absolute;inset:0;pointer-events:none;z-index:3}
@@ -201,8 +204,10 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 @media(max-width:900px){.board,.teams{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.board,.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid,.opts{grid-template-columns:minmax(0,1fr)}.qc{grid-template-columns:minmax(0,1fr)}.qc .num{text-align:left}.steps{margin-inline-start:0}}
 .stage.pre .ques,.stage.pre .opts,.stage.pre .acts,.stage.pre .timer,.stage.pre .tbar{visibility:hidden}
-.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:radial-gradient(circle at 50% 50%,#1a4a9c 0,#071433 70%);z-index:2;overflow:hidden}
-.intro::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg);animation:spin 10s linear infinite}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:radial-gradient(circle at 50% 45%,var(--ia,#7a1fa8) 0,var(--ib,#2a0640) 62%,var(--ic,#12021f) 100%);z-index:2;overflow:hidden}
+.intro::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,215,106,.13) 0 7deg,transparent 7deg 14deg);animation:spin 14s linear infinite}
+.intro::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,215,106,.28),transparent 55%);animation:pulse2 1.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pulse2{to{opacity:.35}}
 .intro>*{position:relative}
 .intro .ib{font-size:clamp(40px,6vw,96px);font-weight:800;line-height:1.1;display:none}
 .intro.pop .ib{display:block;animation:zoomIn .8s cubic-bezier(.2,1.4,.4,1) both}.intro.pop .ir{display:none}
@@ -234,7 +239,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .chk input{width:20px;height:20px;accent-color:var(--ok)}
 .vst{font-weight:700;font-size:15px}.vst.ok{color:var(--ok)}.vst.ko{color:var(--ko)}
 @media(prefers-reduced-motion:reduce){.side figure.go{animation:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.track,.welcome .dancers,.dancers .hb,.dancers .lg,.dancers .arm,.sparks span,.dreidel,.menorah .flame,.welcome h2,.welcome .age,.welcome .wsub,.intro::before,.intro .ib,.intro .ib b,.intro .ir,.stage.anim .ques .w,.stage.anim .opt,.stage.anim .acts{animation:none}
+@media(prefers-reduced-motion:reduce){.fdance.on,.intro::after,.track,.welcome .dancers,.dancers .hb,.dancers .lg,.dancers .arm,.sparks span,.dreidel,.menorah .flame,.welcome h2,.welcome .age,.welcome .wsub,.intro::before,.intro .ib,.intro .ib b,.intro .ir,.stage.anim .ques .w,.stage.anim .opt,.stage.anim .acts{animation:none}
 .team .sc.pop{animation:none}.team,.opt{transition:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -334,7 +339,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <div class="dancers" aria-hidden="true"></div>
   <div class="acts2"><button class="ghost" id="wMusic">🎵</button><button class="ghost" id="wTrial" data-t="trialBtn" style="font-size:clamp(18px,2vw,24px);padding:0 22px"></button><button class="gold" id="wStart" data-t="start"></button></div>
 </div></section>
-<section class="view" id="v-final"><div class="podium">
+<section class="view" id="v-final"><div class="fdance dancers" id="fDance" aria-hidden="true"></div><div class="podium">
   <p class="fsub" id="fSub" dir="auto"></p>
   <h2 data-t="final"></h2>
   <div id="ranking"></div>
@@ -818,13 +823,19 @@ function doReveal(){const q=curQ();
     later(()=>{if(st.phase==='reveal'&&st.music&&!loopT)afterMusic()},5400)},REVEAL_AT*1000)}
 function startVote(){if(st.phase!=='vote')return;if(st.music&&!loopT)thinkMusic();startTimer()}
 /* suspense avant la question : roulement + montée + cloches, ~7 s */
-function jingle(){const k=kit(.35);if(!k)return;try{const {t0,hit,tone,bell}=k;
-  let t=0,gap=.16;while(t<5.6){hit(t0+t,.06,.12+.5*t/5.6,1800);t+=gap;gap=Math.max(.035,gap*.965)}
-  [62,63,66,67,69,70,72,74,75,78,79,81,82,84,86].forEach((m,i)=>tone(mf(m),t0+i*.37,.33,.13,'square'));
-  for(let i=0;i<8;i++)bell(mf(i%2?93:86),t0+i*.74,.05);
-  for(let i=0;i<14;i++)hit(t0+i*.4,.03,.12,3200);
-  const T2=t0+5.8;[62,66,69,74].forEach(m=>{tone(mf(m),T2,1.8,.2,'sawtooth');tone(mf(m-12),T2,1.8,.18,'triangle')});
-  bell(mf(98),T2,.12);hit(T2,1.6,.7,6000);hit(T2,.3,.9,110)}catch(e){}}
+function jingle(){const k=kit(.36);if(!k)return;try{const {c,t0,hit,tone,bell}=k;
+  const timp=(t,f,v)=>{try{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.12);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(curOut||c.destination);o.start(t);o.stop(t+.55)}catch(x){}};
+  /* tic-tac qui accélère */
+  let t=0,gap=.5;while(t<5.2){hit(t0+t,.03,.22,t%1<.5?4200:3000);t+=gap;gap=Math.max(.12,gap*.9)}
+  /* roulement de timbales */
+  for(let x=2.4;x<5.6;x+=.07)timp(t0+x,62+(x-2.4)*6,.08+.18*(x-2.4)/3.2);
+  /* cuivres qui montent (mode majeur, joyeux) */
+  [[60,0],[64,.45],[67,.9],[72,1.35],[65,1.8],[69,2.25],[72,2.7],[77,3.15],[67,3.6],[71,3.9],[74,4.2],[79,4.5],[74,4.75],[79,5],[83,5.2],[86,5.4]].forEach(([m,x])=>{tone(mf(m),t0+x,.4,.12,'sawtooth');tone(mf(m-12),t0+x,.4,.08,'square')});
+  for(let i=0;i<6;i++)bell(mf(i%2?96:91),t0+.9*i,.04);
+  /* accord final */
+  const T2=t0+5.8;[60,64,67,72,76].forEach(m=>{tone(mf(m),T2,1.9,.17,'sawtooth');tone(mf(m-12),T2,1.9,.15,'triangle')});
+  timp(T2,55,.7);hit(T2,1.7,.75,6500);hit(T2,.3,.9,110);bell(mf(96),T2,.12)}catch(e){}}
 /* décor : ménorah, toupie, étincelles */
 function menorah(n,step,first){const xs=Array.from({length:9},(_,i)=>30+i*45);let h='<defs><radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8c1a"/></radialGradient></defs>';
   xs.forEach((x,i)=>{if(i===4)return;const dy=Math.abs(i-4)*22;h+=`<path d="M${x} 125 Q${x} ${125+dy} 210 ${125+dy}" fill="none" stroke="#f5c542" stroke-width="6"/>`});
@@ -994,7 +1005,8 @@ function renderStage(q){clearTimer();const s=$('stage');
   s.className='stage';
   if(intro&&!rev){intro=false;s.classList.add('pre');
     const n=st.trial?0:Math.min(st.cur+1,8),P=st.music?5800:3200;
-    s.insertAdjacentHTML('beforeend',`<div class="intro" id="intro"><div class="sparks">${sparks(26)}</div>${dreidel()}<div class="ir">${T.getReady}</div><div class="ib">${st.trial?T.trial:T.question+'<b>'+(st.cur+1)+'</b>'}</div><svg class="menorah imen" viewBox="0 0 420 260" aria-hidden="true">${menorah(n,(P/1000-1.4)/n,.3)}</svg></div>`);
+    const PAL=[['#7a1fa8','#2a0640','#12021f'],['#c0122d','#4a0614','#1a0207'],['#0f8a6a','#053a30','#021612'],['#d97706','#5a2603','#1c0b01'],['#2f6fe0','#0d2a6b','#050f2a'],['#b8237a','#470a2f','#16020e'],['#0e7490','#06303f','#021118'],['#6d28d9','#2a0b5c','#0e0322']];const pl=PAL[(st.trial?0:st.cur+1)%PAL.length];
+    s.insertAdjacentHTML('beforeend',`<div class="intro" id="intro" style="--ia:${pl[0]};--ib:${pl[1]};--ic:${pl[2]}"><div class="sparks">${sparks(26)}</div>${dreidel()}<div class="ir">${T.getReady}</div><div class="ib">${st.trial?T.trial:T.question+'<b>'+(st.cur+1)+'</b>'}</div><svg class="menorah imen" viewBox="0 0 420 260" aria-hidden="true">${menorah(n,(P/1000-1.4)/n,.3)}</svg></div>`);
     if(st.music)jingle();
     spinDreidel(P);
     later(()=>{const ov=$('intro');if(ov)ov.classList.add('pop')},P);
@@ -1084,6 +1096,7 @@ $('wPrev').onclick=()=>show('welcome');
 ['wT','wA','wS'].forEach((id,i)=>$(id).addEventListener('input',e=>{st[['wTitle','wAge','wSub'][i]]=e.target.value;save()}));
 /* final */
 function renderFinal(){$('fSub').textContent=st.wTitle;clearTimer();
+  const fd=$('fDance');fd.classList.remove('on');fd.innerHTML=Array.from({length:8},(_,i)=>dancer(i)).join('');
   const s=st.teams.map((t,i)=>({name:t.name,score:scoreOf(i),i})).sort((a,b)=>b.score-a.score);
   const rk=s.map(t=>1+s.filter(o=>o.score>t.score).length);
   $('ranking').innerHTML=s.map((t,k)=>`<div class="pl hid${rk[k]===1?' first':''}" id="pl${k}" style="--c:${COLORS[t.i]}"><span class="p">${rk[k]===1?'🏆':T.rank(rk[k])}</span><span dir="auto">${esc(t.name)}</span><span class="s">${T.score(t.score)}</span></div>`).join('');
@@ -1094,7 +1107,7 @@ function renderFinal(){$('fSub').textContent=st.wTitle;clearTimer();
     if(rk[k]===1){/* tous les premiers ensemble, avec suspense */
       if(st.music){revealDrum();later(()=>{winners();finale()},2600)}else{winners();finale()}return}
     $('pl'+k).classList.remove('hid');if(st.music)blip(660+80*(s.length-k),.25,.25,'triangle');k--;later(step,2200)};
-  const finale=()=>{$('finAll').style.display='none';$('ranking').classList.add('done');if(st.music)festive(false);confetti()};
+  const finale=()=>{$('fDance').classList.add('on');$('finAll').style.display='none';$('ranking').classList.add('done');if(st.music)festive(false);confetti()};
   $('finAll').onclick=()=>{clearTimer();for(let j=0;j<s.length;j++)$('pl'+j).classList.remove('hid');finale()};
   later(step,1200)}
 function revealDrum(){const k2=kit(.34);if(!k2)return;const {t0,hit}=k2;let t=0,g=.12;while(t<2.5){hit(t0+t,.05,.1+.5*t/2.5,1800);t+=g;g=Math.max(.028,g*.95)}}
