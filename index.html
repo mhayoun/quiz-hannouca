@@ -176,7 +176,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .hlang{display:flex;gap:8px;margin:10px 0 6px}.hlang .tab{min-height:40px;font-size:16px}
 .hbody{overflow:auto;padding-inline-end:6px;font-size:16px;line-height:1.55}
 .hbody h3{font-size:19px;margin:16px 0 4px}.hbody ol,.hbody ul{margin:4px 0;padding-inline-start:22px}.hbody li{margin:3px 0}
-.hbody b{color:var(--ink)}
+.hbody b{color:var(--ink)}.hbody .ex{display:inline-block;margin-top:2px;color:var(--soft);font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:5}
 .modal.show{display:grid}
 .box{background:var(--panel);color:var(--ink);border-radius:20px;padding:24px;max-width:400px;text-align:center}
@@ -417,8 +417,15 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <li><b>מסך פתיחה</b>: כותרת, מספר גדול ושורה מתחת. <b>📷</b> טעינת תמונות מהמחשב (שם הקובץ מתחיל בשנה, ‎_cote לתמונות של הצדדים).</li>
 <li><b>8 שאלות</b> כברירת מחדל – אחת לכל נר של חנוכה: בכל שאלה נדלק נר נוסף בחנוכייה (השמש נדלק בשאלת הניסיון). אפשר לשנות ב„מספר שאלות”.</li>
 <li><b>שאלה 0</b>: שאלת ניסיון ללימוד המשחק – לא נספרת.</li>
-<li><b>לכל שאלה</b>: טקסט, תשובה א ו־ב, התשובה הנכונה, <b>🎬 סרטון או תמונה</b>, <b>עצירת הסרטון</b> (לפני שרואים את התשובה) ו<b>רגע מפתח</b> (לצפייה חוזרת). הכפתור 📍 עוזר לסמן את הרגעים.</li>
+<li><b>לכל שאלה</b>: טקסט, תשובה א ו־ב, התשובה הנכונה, <b>🎬 סרטון או תמונה</b>, ושני סימונים אפשריים בסרטון (הסבר מפורט בהמשך).</li>
 <li><b>💾 גיבוי</b> שומר את השאלות כטקסט; <b>📥 שחזור</b> מחזיר אותן בכל מחשב. הסרטונים והתמונות נשארים במחשב ולא בגיבוי.</li></ol>
+<h3>🎬 שני הסימונים בסרטון</h3>
+<p>לכל סרטון אפשר להגדיר <b>אחד, שניים או אף אחד</b> מהסימונים האלה. הם לא חובה.</p>
+<ul>
+<li><b>⏹ עצירת הסרטון</b> – <i>כדי לא לגלות את התשובה.</i><br>הסרטון נעצר לבד בנקודה הזו בצפייה הראשונה, והשאלה מופיעה. אחרי חשיפת התשובה, הכפתור <b>▶ לראות את ההמשך</b> מראה את סוף הסרטון.<br><span class="ex">דוגמה: אפרת הולכת לבד – עוצרים ב־0:13, רגע לפני שמישהו נותן לה יד.</span></li>
+<li><b>📍 רגע מפתח</b> – <i>כדי לראות שוב את הרגע החשוב לשאלה.</i><br>בזמן ההצבעה מופיע הכפתור <b>⏪ צפייה חוזרת ברגע (5 שנ׳ לפני)</b>: הסרטון מתחיל 5 שניות לפני הרגע הזה, כדי שהקבוצות יוכלו להסתכל שוב לפני שהן עונות.<br><span class="ex">דוגמה: כמה בלונים התפוצצו? מסמנים את רגע הפיצוץ.</span></li>
+</ul>
+<p><b>איך מסמנים:</b> בלשונית „הכנה” לוחצים על <b>📍 הגדרת רגע המפתח</b> ליד הסרטון, מפעילים, עוצרים (pause) בדיוק במקום הרצוי ולוחצים <b>📍 סימון הרגע הזה</b> או <b>⏹ לעצור את הסרטון כאן</b>. אפשר גם להקליד את הזמן ידנית (למשל 1:52). הכפתור <b>⏪ בדיקה</b> מאפשר לבדוק.</p>
 <h3>▶️ במהלך המשחק</h3><ol>
 <li><b>🕎 מסך פתיחה</b> עם מוזיקה → <b>🕯️ שאלת ניסיון</b> או <b>מתחילים!</b></li>
 <li><b>1 · סרטון</b>: לוחצים ▶ – הסרטון במסך מלא ונעצר לבד בנקודת העצירה.</li>
@@ -436,8 +443,15 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <li><b>Écran d’ouverture</b> : titre, grand chiffre, ligne du dessous. <b>📷</b> charge les photos depuis l’ordinateur (nom commençant par l’année, « _cote » pour les colonnes).</li>
 <li><b>8 questions</b> par défaut, une par bougie de Hanouka : à chaque question, la ménorah allume une bougie de plus (le shamash s’allume à la question d’essai). Modifiable avec « Nombre de questions ».</li>
 <li><b>Question 0</b> : question d’essai pour apprendre le jeu, elle ne compte pas.</li>
-<li><b>Chaque question</b> : texte, réponses א et ב, bonne réponse, <b>🎬 film ou photo</b>, <b>arrêt du film</b> (avant qu’on voie la réponse) et <b>moment clé</b> (pour revoir). Le bouton 📍 aide à marquer ces moments.</li>
+<li><b>Chaque question</b> : texte, réponses א et ב, bonne réponse, <b>🎬 film ou photo</b>, et deux repères possibles dans le film (expliqués en détail plus bas).</li>
 <li><b>💾 Sauvegarde</b> copie les questions en texte ; <b>📥 Restaurer</b> les remet sur n’importe quel ordinateur. Films et photos restent sur l’ordinateur, pas dans la sauvegarde.</li></ol>
+<h3>🎬 Les deux repères du film</h3>
+<p>Pour chaque film, vous pouvez régler <b>un, deux ou aucun</b> de ces repères. Ils sont facultatifs.</p>
+<ul>
+<li><b>⏹ Arrêt du film</b> – <i>pour ne pas dévoiler la réponse.</i><br>Au premier visionnage, le film s’arrête tout seul à ce moment et la question arrive. Après la révélation, le bouton <b>▶ Voir la suite</b> montre la fin du film.<br><span class="ex">Exemple : Efrat marche seule – arrêt à 0:13, juste avant qu’on lui donne la main.</span></li>
+<li><b>📍 Moment clé</b> – <i>pour revoir le passage important de la question.</i><br>Pendant le vote, le bouton <b>⏪ Revoir le moment (5 s avant)</b> relance le film 5 secondes avant ce moment, pour que les équipes regardent encore une fois avant de répondre.<br><span class="ex">Exemple : combien de ballons ont éclaté ? On marque le moment de l’explosion.</span></li>
+</ul>
+<p><b>Comment les marquer :</b> dans « Préparer », cliquez sur <b>📍 Régler le moment clé</b> à côté du film, lancez-le, mettez sur pause exactement au bon endroit, puis cliquez sur <b>📍 Marquer ce moment</b> ou <b>⏹ Arrêter le film ici</b>. Vous pouvez aussi taper l’heure à la main (ex. 1:52). Le bouton <b>⏪ Tester</b> permet de vérifier.</p>
 <h3>▶️ Pendant le jeu</h3><ol>
 <li><b>🕎 Écran d’ouverture</b> en musique → <b>🕯️ Question d’essai</b> ou <b>C’est parti !</b></li>
 <li><b>1 · Film</b> : cliquez ▶, le film passe en plein écran et s’arrête seul au point d’arrêt.</li>
