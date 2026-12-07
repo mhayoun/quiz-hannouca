@@ -241,6 +241,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
     <h2 data-t="teams"></h2>
     <div class="teams" id="teamNames"></div>
     <div class="row" style="margin-top:14px">
+      <label class="f"><span data-t="nAns"></span><select id="nAns"><option>2</option><option>3</option><option>4</option></select></label>
       <label class="f"><span data-t="labS"></span><select id="labS"><option value="letters"></option><option value="numbers"></option></select></label>
       <label class="f"><span data-t="nTeams"></span><select id="nTeams"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
       <label class="f"><span data-t="pts"></span><select id="pts"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
@@ -370,9 +371,9 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const newQ=()=>({id:uid(),q:'',a1:'',a2:'',a3:'',a4:'',n:2,good:1});
 const LABS={letters:{he:['א','ב','ג','ד'],fr:['A','B','C','D']},numbers:{he:['1','2','3','4'],fr:['1','2','3','4']}};
 const LB=k=>LABS[st.labStyle||'letters'][st.lang==='fr'?'fr':'he'][k-1];
-const NQ=q=>Math.min(4,Math.max(2,+q.n||2));
+const NQ=q=>Math.min(4,Math.max(2,+st.nAns||2));
 const AQ=(q,k)=>q['a'+k]||'';
-let st={labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב אפרת!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
+let st={nAns:2,labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב אפרת!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.length<=10&&Array.isArray(s.questions))st=Object.assign(st,s,{lang:s.lang||'he'})}catch(e){}
 if(!st.questions.length)st.questions=[newQ()];
 if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב אפרת!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
@@ -471,14 +472,13 @@ $('fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscree
 /* préparation */
 function renderSetup(){
   $('nTeams').value=String(st.teams.length);applyN();phInfo();
-  $('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
+  $('nAns').value=String(NQ());$('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
   $('teamNames').innerHTML=st.teams.map((t,i)=>`<label class="f">${T.team} ${i+1}<input data-team="${i}" style="--c:${COLORS[i]}" value="${esc(t.name)}"></label>`).join('');
   $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;$('voice').checked=st.voice;
   const card=(q,i,tr)=>`<div class="qc${tr?' trialc':''}" data-id="${q.id}">
     <div class="num">${tr?'0':i+1}${tr?`<small>${T.trial}</small>`:''}</div>
     <div class="qgrid">
       <label class="f full">${T.question}<textarea rows="2" data-k="q" dir="auto" placeholder="${esc(T.qPh)}">${esc(q.q)}</textarea></label>
-      <label class="f"><span>${T.nAns}</span><select data-nans="1">${[2,3,4].map(v=>`<option ${NQ(q)===v?'selected':''}>${v}</option>`).join('')}</select></label>
       ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<label class="f ans">${T.ans} ${LB(k)}<input data-k="a${k}" dir="auto" style="--c:${['var(--one)','var(--two)','#ff9fd0','#a6e36f'][k-1]}" value="${esc(AQ(q,k))}" placeholder="${T.card} ${LB(k)}"></label>`).join('')}
       <div class="good">${T.good}
         ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<label><input type="radio" name="g${q.id}" value="${k}" data-k="good" ${q.good===k?'checked':''}>${LB(k)}</label>`).join('')}
@@ -505,7 +505,6 @@ $('v-setup').addEventListener('input',e=>{const t=e.target;
   const q=qOf(t);if(!q||!t.dataset.k||t.dataset.k==='good')return;q[t.dataset.k]=t.value;save();renderSum()});
 $('v-setup').addEventListener('change',e=>{const t=e.target;const q=qOf(t);
   if(t.dataset.k==='good'&&q){q.good=+t.value;save()}
-  if(t.dataset.nans&&q){q.n=+t.value;if(q.good>q.n)q.good=1;save();renderSetup()}
   if(t.dataset.mark&&q){const v=parseT(t.value);if(v!==undefined){q.mark=v;save()}t.value=q.mark!=null?fmt(q.mark):''}
   if(t.dataset.stop&&q){const v=parseT(t.value);if(v!==undefined){q.stop=v;save()}t.value=q.stop!=null?fmt(q.stop):''}
   if(t.dataset.file&&q&&t.files[0]){putVid(q.id,t.files[0]);renderSetup()}
@@ -523,6 +522,7 @@ function applyN(){const n=st.teams.length,r=document.documentElement.style;r.set
 $('nTeams').onchange=e=>{const n=+e.target.value;
   const go=()=>{snap();setTeams(n);save();renderSetup()};
   if(n<st.teams.length&&Object.values(st.ans).some(a=>Array.isArray(a)&&a.slice(n).some(x=>x)))ask(T.askTeams(st.teams.length-n),T.del,go,()=>{e.target.value=String(st.teams.length)});else go()};
+$('nAns').onchange=e=>{snap();st.nAns=+e.target.value;[st.trialQ,...st.questions].forEach(q=>{if(q.good>st.nAns)q.good=1});save();renderSetup()};
 $('labS').onchange=e=>{st.labStyle=e.target.value;save();renderSetup()};
 $('pts').onchange=e=>{st.pts=+e.target.value;save()};
 $('timer').onchange=e=>{st.timer=+e.target.value;save()};
@@ -689,7 +689,7 @@ function openIo(mode){const io=$('io'),tx=$('ioText');$('ioMsg').textContent='';
   $('ioCopy').style.display=mode==='bk'?'':'none';$('ioGo').style.display=mode==='bk'?'none':'';
   tx.readOnly=mode==='bk';
   tx.value=mode==='bk'?JSON.stringify({app:'grand-quiz',v:1,teams:st.teams.map(t=>t.name),pts:st.pts,timer:st.timer,
-    labStyle:st.labStyle,trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,a3:st.trialQ.a3||'',a4:st.trialQ.a4||'',n:NQ(st.trialQ),good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,a3:q.a3||'',a4:q.a4||'',n:NQ(q),good:q.good,mark:q.mark??null,stop:q.stop??null}))}):'';
+    labStyle:st.labStyle,nAns:NQ(),trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,a3:st.trialQ.a3||'',a4:st.trialQ.a4||'',n:NQ(st.trialQ),good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,a3:q.a3||'',a4:q.a4||'',n:NQ(q),good:q.good,mark:q.mark??null,stop:q.stop??null}))}):'';
   io.classList.add('show');if(mode==='bk')tx.select();else tx.focus()}
 const ioMsg=(t,ok)=>{const m=$('ioMsg');m.textContent=t;m.className='msg '+(ok?'ok':'ko')};
 $('bkBtn').onclick=()=>openIo('bk');
@@ -707,6 +707,7 @@ $('ioGo').onclick=()=>{let d;try{d=JSON.parse($('ioText').value.trim())}catch(e)
   if(TIMES.includes(+d.timer))st.timer=+d.timer;
   if(d.trialQ&&typeof d.trialQ==='object'){const t=d.trialQ;st.trialQ={id:'trial',q:String(t.q??''),a1:String(t.a1??''),a2:String(t.a2??''),a3:String(t.a3??''),a4:String(t.a4??''),n:NQ(t),good:Math.min(NQ(t),Math.max(1,+t.good||1)),mark:typeof t.mark==='number'?t.mark:null,stop:typeof t.stop==='number'?t.stop:null}}
   if(d.labStyle==='numbers'||d.labStyle==='letters')st.labStyle=d.labStyle;
+  if([2,3,4].includes(+d.nAns))st.nAns=+d.nAns;
   if(st.cur>=st.questions.length)st.cur=0;
   save();renderSetup();ioMsg(T.restored(st.questions.length),1)};
 $('addQ').onclick=()=>{st.questions.push(newQ());save();renderSetup()};
