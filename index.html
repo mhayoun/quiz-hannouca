@@ -75,6 +75,9 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .stage.theatre video{width:100vw;height:100vh;max-height:none;object-fit:contain;border-radius:0}
 .thx{display:none;position:absolute;top:14px;inset-inline-end:14px;z-index:2;min-width:52px;min-height:52px;padding:0;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:24px}
 .stage.theatre .thx{display:block}.stage.theatre .thx:hover{background:rgba(255,255,255,.35)}
+.stage img.still{max-width:100%;max-height:56vh;border-radius:14px;display:block;margin:auto;cursor:zoom-in;object-fit:contain}
+.stage.theatre img.still{position:fixed;inset:0;width:100vw;height:100vh;max-height:none;border-radius:0;background:#000;z-index:50;cursor:zoom-out}
+.stage.theatre .vwrap .thx{z-index:51}
 .playbig{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(24px,3vw,40px);min-height:clamp(64px,8vw,100px);padding:0 1.2em;border-radius:99px;background:#f3f7ff;color:#0b1f45;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .playbig:active{transform:translate(-50%,-50%) scale(.96)}
 .stage .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
@@ -270,7 +273,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
     <h2 data-t="questions"></h2>
     <p class="sum" id="sum"></p>
     <div class="row">
-      <span class="pick main" style="border-radius:14px;min-height:48px;padding:0 20px;font-weight:800"><span data-t="bulk"></span><input type="file" accept="video/*" multiple id="bulk"></span>
+      <span class="pick main" style="border-radius:14px;min-height:48px;padding:0 20px;font-weight:800"><span data-t="bulk"></span><input type="file" accept="video/*,image/*" multiple id="bulk"></span>
       <label class="f"><span data-t="nq"></span><input type="number" id="nq" min="1" max="100" inputmode="numeric" style="width:120px"></label>
       <span class="pick ctl" style="border-radius:14px;min-height:48px;padding:0 20px;font-weight:800"><span data-t="bulkA"></span><input type="file" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav" multiple id="bulkA"></span>
       <button class="ctl" id="addQ" data-t="addQ"></button>
@@ -340,7 +343,7 @@ newGame:'Nouvelle partie (scores à zéro)',questions:'Les questions',bulk:"🎬
 note:"« D'un coup » : les films sont rangés dans l'ordre alphabétique de leur nom (nommez-les 01, 02, 03…) et attribués aux questions 1, 2, 3… Vous pouvez aussi choisir le film de chaque question une par une.",
 toGame:'Lancer le jeu →',question:'Question',sFilm:'1 · Film',sVote:'2 · Vote',sReveal:'3 · Réponse',undo:'↶ Annuler',prevQ:'← Précédente',nextQ:'Suivante →',
 final:'Classement final',backGame:'← Revenir au jeu',replay:'Rejouer',no:'Non',qPh:'Ex. : Dans quelle ville se passe ce film ?',ans:'Réponse',card:'Carton',
-good:'Bonne réponse :',filmBtn:'🎬 Film',noFilm:'Aucun film',rmv:'Retirer le film',delQ:'Supprimer la question',
+good:'Bonne réponse :',filmBtn:'🎬 Film / photo',againImg:'↺ Revoir la photo',noFilm:'Aucun film',rmv:'Retirer le film',delQ:'Supprimer la question',
 sum:(n,o,f)=>`${n} questions · ${o} complètes · ${f} films choisis`,toVote:'Passer au vote →',
 noFilmStage:'Pas de film pour cette question.<br>Ajoutez-en un dans « Préparer », ou passez directement au vote.',
 again:'↺ Revoir le film',next:'Question suivante →',toFinal:'Voir le classement final 🏆',reveal:'Révéler la bonne réponse',cards:'Cartons !',
@@ -352,7 +355,7 @@ newGame:'משחק חדש (איפוס ניקוד)',questions:'השאלות',bulk:
 note:'„בבת אחת": הסרטונים וההקלטות ממוינים לפי סדר השמות שלהם (קראו להם 01, 02, 03…) ומשויכים לשאלות 1, 2, 3… אפשר גם לבחור סרטון לכל שאלה בנפרד.',
 toGame:'התחלת המשחק ←',question:'שאלה',sFilm:'1 · סרטון',sVote:'2 · הצבעה',sReveal:'3 · תשובה',undo:'↷ ביטול',prevQ:'→ הקודמת',nextQ:'הבאה ←',
 final:'הדירוג הסופי',backGame:'חזרה למשחק →',replay:'משחק חוזר',no:'לא',qPh:'לדוגמה: באיזו עיר מתרחש הסרט?',ans:'תשובה',card:'שלט',
-good:'התשובה הנכונה:',filmBtn:'🎬 סרטון',noFilm:'אין סרטון',rmv:'הסרת הסרטון',delQ:'מחיקת השאלה',
+good:'התשובה הנכונה:',filmBtn:'🎬 סרטון / תמונה',againImg:'↺ לראות שוב את התמונה',noFilm:'אין סרטון',rmv:'הסרת הסרטון',delQ:'מחיקת השאלה',
 sum:(n,o,f)=>`${n} שאלות · ${o} מלאות · ${f} סרטונים נבחרו`,toVote:'מעבר להצבעה ←',
 noFilmStage:'אין סרטון לשאלה הזו.<br>אפשר להוסיף סרטון ב„הכנה", או לעבור ישר להצבעה.',
 again:'↺ צפייה חוזרת בסרטון',next:'השאלה הבאה ←',toFinal:'🏆 לדירוג הסופי',reveal:'חשיפת התשובה הנכונה',cards:'שלטים למעלה!',
@@ -394,7 +397,8 @@ $('lang').onclick=()=>{const from=L[st.lang].team;st.lang=st.lang==='he'?'fr':'h
 /* films : gardés dans le navigateur (IndexedDB) si possible */
 const vids={};let db=null;
 function openDb(){return new Promise(res=>{try{const r=indexedDB.open('quiz-films',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
-function putVid(id,file){if(vids[id])URL.revokeObjectURL(vids[id].url);vids[id]={url:URL.createObjectURL(file),name:file.name};
+const isImg=f=>/^image\//.test(f.type||'')||/\.(jpe?g|png|gif|webp|heic|bmp)$/i.test(f.name||'');
+function putVid(id,file){if(vids[id])URL.revokeObjectURL(vids[id].url);vids[id]={url:URL.createObjectURL(file),name:file.name,img:isImg(file)};
   if(db)try{db.transaction('v','readwrite').objectStore('v').put({blob:file,name:file.name},id)}catch(e){}}
 const auds={};const phs={};
 function putAud(id,file){if(auds[id])URL.revokeObjectURL(auds[id].url);auds[id]={url:URL.createObjectURL(file),name:file.name};
@@ -402,7 +406,7 @@ function putAud(id,file){if(auds[id])URL.revokeObjectURL(auds[id].url);auds[id]=
 function delAud(id){if(auds[id])URL.revokeObjectURL(auds[id].url);delete auds[id];if(db)try{db.transaction('v','readwrite').objectStore('v').delete('a:'+id)}catch(e){}}
 function delVid(id){if(vids[id])URL.revokeObjectURL(vids[id].url);delete vids[id];if(db)try{db.transaction('v','readwrite').objectStore('v').delete(id)}catch(e){}}
 function loadVids(){return new Promise(res=>{if(!db)return res();try{const r=db.transaction('v').objectStore('v').openCursor();
-  r.onsuccess=()=>{const c=r.result;if(!c)return res();if(c.value&&c.value.blob){const k=String(c.key);const o={url:URL.createObjectURL(c.value.blob),name:c.value.name};if(k.startsWith('p:'))phs[k.slice(2)]=o;else (k.startsWith('a:')?auds:vids)[k.startsWith('a:')?k.slice(2):k]=o}c.continue()};r.onerror=()=>res()}catch(e){res()}})}
+  r.onsuccess=()=>{const c=r.result;if(!c)return res();if(c.value&&c.value.blob){const k=String(c.key);const o={url:URL.createObjectURL(c.value.blob),name:c.value.name,img:isImg({type:c.value.blob.type,name:c.value.name})};if(k.startsWith('p:'))phs[k.slice(2)]=o;else (k.startsWith('a:')?auds:vids)[k.startsWith('a:')?k.slice(2):k]=o}c.continue()};r.onerror=()=>res()}catch(e){res()}})}
 
 /* modal */
 let onYes=null;
@@ -480,9 +484,9 @@ function renderSetup(){
       <div class="row full"><label class="f">${T.mark}<input data-mark="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.mark!=null?fmt(q.mark):''}" placeholder="${T.markPh}"></label>
       <label class="f">${T.stopL}<input data-stop="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.stop!=null?fmt(q.stop):''}" placeholder="${T.markPh}"></label></div>
       <div class="vid">
-        <span class="pick ctl" style="border-radius:14px;min-height:44px;padding:0 16px;font-weight:800">${T.filmBtn}<input type="file" accept="video/*" data-file="1"></span>
+        <span class="pick ctl" style="border-radius:14px;min-height:44px;padding:0 16px;font-weight:800">${T.filmBtn}<input type="file" accept="video/*,image/*" data-file="1"></span>
         <span class="fn ${vids[q.id]?'ok':''}" dir="auto">${vids[q.id]?'✓ '+esc(vids[q.id].name):T.noFilm}</span>
-        ${vids[q.id]?`<button class="ctl" data-pv="1">${T.pvBtn}</button><button class="del" data-rmv="1">${T.rmv}</button>`:''}
+        ${vids[q.id]?`${vids[q.id].img?'':`<button class="ctl" data-pv="1">${T.pvBtn}</button>`}<button class="del" data-rmv="1">${T.rmv}</button>`:''}
       </div>
       <div class="vid full">
         <span class="pick ctl" style="border-radius:14px;min-height:44px;padding:0 16px;font-weight:800">${T.audBtn}<input type="file" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav" data-afile="1"></span>
@@ -762,6 +766,10 @@ function renderStage(q){clearTimer();const s=$('stage');
   if(st.phase==='film'){const v=vids[q.id];const rp=replay;replay=null;
     if(!v){intro=!rp;phase(rp?rp.back:'vote');return}
     const backLbl=rp?T.backQ:T.toVote,goBack=()=>{if(!rp)intro=true;phase(rp?rp.back:'vote');if(rp&&rp.back==='reveal'&&st.music&&!loopT)afterMusic()};
+    if(v.img){s.innerHTML=`<div class="vwrap"><img class="still" id="still" src="${v.url}" alt=""><button class="thx" id="thx" aria-label="✕">✕</button></div>
+      <div class="acts"><button class="main" id="toVote">${backLbl}</button></div>`;
+      $('still').onclick=()=>{if(s.classList.contains('theatre'))s.classList.remove('theatre');else theatre(s)};$('thx').onclick=()=>s.classList.remove('theatre');
+      $('toVote').onclick=goBack;return}
     s.innerHTML=v?`<div class="vwrap"><video id="vid" src="${v.url}" controls playsinline preload="metadata"></video>${rp?'':`<button class="playbig" id="playBig">${T.playVid}</button>`}<button class="thx" id="thx" aria-label="✕">✕</button></div>
       <div class="acts"><button class="main" id="toVote">${backLbl}</button></div>`
       :`<p class="empty">${T.noFilmStage}</p>
@@ -786,9 +794,9 @@ function renderStage(q){clearTimer();const s=$('stage');
     </div>
     <div class="acts">
       ${st.voice?`<button class="ctl" id="reread">${rev?T.readAns:T.reread}</button>`:''}
-      ${vids[q.id]?`<button class="ctl" id="again">${T.again}</button>`:''}
-      ${vids[q.id]&&q.mark!=null?`<button class="ctl" id="againMark">${T.replayMark}</button>`:''}
-      ${rev&&vids[q.id]&&q.stop!=null?`<button class="ctl" id="seeRest">${T.seeRest}</button>`:''}
+      ${vids[q.id]?`<button class="ctl" id="again">${vids[q.id].img?T.againImg:T.again}</button>`:''}
+      ${vids[q.id]&&!vids[q.id].img&&q.mark!=null?`<button class="ctl" id="againMark">${T.replayMark}</button>`:''}
+      ${rev&&vids[q.id]&&!vids[q.id].img&&q.stop!=null?`<button class="ctl" id="seeRest">${T.seeRest}</button>`:''}
       ${rev?`<button class="main" id="next">${st.trial?T.endTrial:st.cur<st.questions.length-1?T.next:T.toFinal}</button>`
            :`<button class="main" id="reveal">${T.reveal}</button>`}
     </div>`;
