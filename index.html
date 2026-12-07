@@ -373,10 +373,10 @@ const LABS={letters:{he:['א','ב','ג','ד'],fr:['A','B','C','D']},numbers:{he:
 const LB=k=>LABS[st.labStyle||'letters'][st.lang==='fr'?'fr':'he'][k-1];
 const NQ=q=>Math.min(4,Math.max(2,+st.nAns||2));
 const AQ=(q,k)=>q['a'+k]||'';
-let st={nAns:2,labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב אפרת!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
+let st={nAns:2,labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב רחל!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.length<=10&&Array.isArray(s.questions))st=Object.assign(st,s,{lang:s.lang||'he'})}catch(e){}
 if(!st.questions.length)st.questions=[newQ()];
-if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב אפרת!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
+if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב רחל!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
 let T=L[st.lang]||L.he;
 st.teams.forEach((t,i)=>{if(t.name===(st.lang==='he'?'Équipe ':'קבוצה ')+(i+1))t.name=L[st.lang].team+' '+(i+1)});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
