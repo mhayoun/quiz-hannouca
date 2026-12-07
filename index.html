@@ -84,7 +84,8 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .ques{font-size:clamp(28px,3.6vw,56px);line-height:1.1;font-weight:800;text-align:center;text-wrap:balance;margin:0 0 clamp(14px,2.5vw,30px);max-width:1100px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);width:100%;max-width:1200px}
 .opt{border-radius:24px;padding:clamp(14px,2vw,26px);display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);color:#0b1f45;transition:opacity .4s,transform .4s,box-shadow .4s}
-.opt.o1{background:var(--one)}.opt.o2{background:var(--two)}
+.opt.o1{background:var(--one)}.opt.o2{background:var(--two)}.opt.o3{background:#ff9fd0}.opt.o4{background:#a6e36f}
+.opts{grid-template-columns:repeat(var(--oc,2),minmax(0,1fr))!important}
 .opt .big{font-size:clamp(64px,8vw,130px);font-weight:800;line-height:.9;background:rgba(255,255,255,.5);border-radius:18px;min-width:1.6em;text-align:center;padding:.08em .12em .12em;flex:none}
 .opt .big small{display:block;font-size:clamp(16px,1.6vw,26px);line-height:1.3;font-weight:700}
 .opt .t{font-size:clamp(22px,2.6vw,40px);font-weight:800;line-height:1.1;text-wrap:balance}
@@ -109,7 +110,8 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .team .mk.ok{color:var(--ok)}.team .mk.ko{color:var(--ko)}
 .team .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
 .team .bt button{padding:0;font-size:clamp(26px,2.6vw,38px);min-height:58px;color:#0b1f45;border:3px solid transparent}
-.team .bt .b1{background:var(--one)}.team .bt .b2{background:var(--two)}
+.team .bt .b1{background:var(--one)}.team .bt .b2{background:var(--two)}.team .bt .b3{background:#ff9fd0}.team .bt .b4{background:#a6e36f}
+.team .bt{grid-template-columns:repeat(var(--bn,2),minmax(0,1fr))!important}
 .team .bt .sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--panel) inset}.team .bt .off{opacity:.3}
 .foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px 24px}
 /* final */
@@ -198,11 +200,11 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .intro .ib b{display:inline-block;margin-inline-start:.3em;color:#ffc93c;font-size:1.4em;animation:pulse .5s 1s ease-in-out 4}
 .intro .ir{font-size:clamp(20px,2.4vw,34px);color:#a9bde6;margin-top:8px;animation:fadeUp .6s .6s both}
 .stage.anim .ques .w{display:inline-block;animation:fadeUp .5s calc(var(--d)*110ms) both}
-.stage.anim .opt.o1{animation:popIn .6s .5s both}.stage.anim .opt.o2{animation:popIn .6s .8s both}
+.stage.anim .opt{animation:popIn .6s calc(.5s + var(--k,0)*.3s) both}
 .stage.anim .acts{animation:fadeUp .4s 1.3s both}
-.stage.drum .opt.o1{animation:sway .5s ease-in-out infinite alternate}.stage.drum .opt.o2{animation:sway .5s .25s ease-in-out infinite alternate}
+.stage.drum .opt{animation:sway .5s calc(var(--k,0)*.25s) ease-in-out infinite alternate}
 @keyframes sway{to{transform:scale(1.06);box-shadow:0 0 0 6px rgba(255,255,255,.85)}}
-.L1{color:#0b3fb3}.L2{color:#0f8a3c}.opt .big b,.team .bt b{font-weight:800}.team .mk b{font-weight:800}
+.L1{color:#0b3fb3}.L2{color:#0f8a3c}.L3{color:#7a1fa8}.L4{color:#a84a00}.opt .big b,.team .bt b{font-weight:800}.team .mk b{font-weight:800}
 .opt.talk{box-shadow:0 0 0 6px rgba(255,255,255,.8)}
 @keyframes zoomIn{from{opacity:0;transform:scale(.2)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
@@ -235,6 +237,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
     <h2 data-t="teams"></h2>
     <div class="teams" id="teamNames"></div>
     <div class="row" style="margin-top:14px">
+      <label class="f"><span data-t="labS"></span><select id="labS"><option value="letters"></option><option value="numbers"></option></select></label>
       <label class="f"><span data-t="nTeams"></span><select id="nTeams"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
       <label class="f"><span data-t="pts"></span><select id="pts"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
       <label class="f"><span data-t="timer"></span><select id="timer"></select></label>
@@ -341,7 +344,7 @@ good:'Bonne réponse :',filmBtn:'🎬 Film',noFilm:'Aucun film',rmv:'Retirer le 
 sum:(n,o,f)=>`${n} questions · ${o} complètes · ${f} films choisis`,toVote:'Passer au vote →',
 noFilmStage:'Pas de film pour cette question.<br>Ajoutez-en un dans « Préparer », ou passez directement au vote.',
 again:'↺ Revoir le film',next:'Question suivante →',toFinal:'Voir le classement final 🏆',reveal:'Révéler la bonne réponse',cards:'Cartons !',
-lab:['A','B'],finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
+lab:['A','B'],labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
 askReset:'Remettre tous les scores à zéro et recommencer à la question 1 ?',yesReset:'Oui, recommencer',askDel:i=>`Supprimer la question ${i} ?`,del:'Supprimer',
 askReplay:'Remettre les scores à zéro et rejouer depuis la question 1 ?',nq:'Nombre de questions',askCut:k=>`Supprimer les ${k} dernières questions ?`,stopL:'Arrêter le film à (min:s)',stopBtn:'⏹ Arrêter le film ici',stopped:t=>'arrêt à '+t,seeRest:'▶ Voir la suite du film',welcome:'Écran d’accueil',wT:'Titre',wA:'Grand chiffre',wS:'Sous-titre',wPrev:'👀 Voir l’accueil',start:'C’est parti ! →',openW:'🕎 Accueil',music:'Musique de suspense avant la question',testMusic:'🎵 Écouter',voice:'Lire la question à voix haute',testVoice:'🔊 Tester la voix',voiceOk:n=>'Voix trouvée : '+n,voiceNo:"Aucune voix française n'est installée sur cet ordinateur. Vous pouvez ajouter un enregistrement à chaque question (🎤).",audBtn:'🎤 Enregistrement',noAud:'Pas d’enregistrement',bulkA:'🎤 Choisir tous les enregistrements d’un coup',sample:'Question numéro un. Êtes-vous prêts ?',reread:'🔊 Relire la question',getReady:'Préparez vos cartons…',num:'numéro',pvBtn:'📍 Régler le moment clé',pvTitle:i=>`Question ${i} : mettez le film sur pause au bon moment, puis cliquez sur « Marquer ».`,pvTest:'⏪ Tester (5 s avant)',pvClear:'Effacer le moment',noMark:'Pas encore de moment clé.',playVid:'▶ Lancer le film',mark:'Moment clé (min:s)',markPh:'ex. 1:52',markBtn:'📍 Marquer ce moment',marked:t=>'Moment clé : '+t,replayMark:'⏪ Revoir le moment (5 s avant)',backQ:'Retour à la question →',backup:'Sauvegarde',save:'💾 Sauvegarder les questions',restore:'📥 Restaurer',bkNote:"La sauvegarde contient les questions, les réponses, les équipes et les réglages. Les films ne sont pas inclus : gardez-les dans un dossier.",copy:'Copier',close:'Fermer',bkTitle:'Texte de sauvegarde',bkHint:'Copiez ce texte et gardez-le dans un mail ou un document.',copied:'Copié ! Collez-le dans un mail ou un document.',copyFail:'Sélectionnez le texte et copiez-le (Ctrl+C).',rsTitle:'Restaurer une sauvegarde',rsHint:'Collez le texte de sauvegarde ci-dessous, puis cliquez sur Restaurer. Les questions actuelles seront remplacées.',bad:"Ce texte n'est pas une sauvegarde valide.",restored:n=>`${n} questions restaurées.`,other:'עברית'},
 he:{title:'החידון הגדול',setup:'הכנה',play:'משחק',fs:'⛶ מסך מלא',teams:'הקבוצות',team:'קבוצה',pts:'נקודות לתשובה נכונה',timer:'זמן הצבעה',noTimer:'ללא שעון',sec:'שנ׳',min:'דק׳',
@@ -353,7 +356,7 @@ good:'התשובה הנכונה:',filmBtn:'🎬 סרטון',noFilm:'אין סר�
 sum:(n,o,f)=>`${n} שאלות · ${o} מלאות · ${f} סרטונים נבחרו`,toVote:'מעבר להצבעה ←',
 noFilmStage:'אין סרטון לשאלה הזו.<br>אפשר להוסיף סרטון ב„הכנה", או לעבור ישר להצבעה.',
 again:'↺ צפייה חוזרת בסרטון',next:'השאלה הבאה ←',toFinal:'🏆 לדירוג הסופי',reveal:'חשיפת התשובה הנכונה',cards:'שלטים למעלה!',
-lab:['א','ב'],finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
+lab:['א','ב'],labS:'סימון התשובות',nAns:'מספר תשובות',finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
 askReset:'לאפס את כל הניקוד ולהתחיל מחדש משאלה 1?',yesReset:'כן, להתחיל מחדש',askDel:i=>`למחוק את שאלה ${i}?`,del:'מחיקה',
 askReplay:'לאפס את הניקוד ולשחק שוב משאלה 1?',nq:'מספר שאלות',askCut:k=>`למחוק את ${k} השאלות האחרונות?`,stopL:'עצירת הסרטון ב־(דק:שנ)',stopBtn:'⏹ לעצור את הסרטון כאן',stopped:t=>'עצירה ב־'+t,seeRest:'▶ לראות את ההמשך',welcome:'מסך פתיחה',wT:'כותרת',wA:'מספר גדול',wS:'שורה מתחת',wPrev:'👀 תצוגת מסך הפתיחה',start:'מתחילים! ←',openW:'🕎 מסך פתיחה',music:'מוזיקת מתח לפני השאלה',testMusic:'🎵 האזנה',voice:'הקראת השאלה בקול',testVoice:'🔊 בדיקת הקול',voiceOk:n=>'נמצא קול: '+n,voiceNo:'לא מותקן במחשב הזה קול בעברית. אפשר להוסיף הקלטה לכל שאלה (🎤).',audBtn:'🎤 הקלטת השאלה',noAud:'אין הקלטה',bulkA:'🎤 בחירת כל ההקלטות בבת אחת',sample:'שאלה מספר אחת. אתם מוכנים?',reread:'🔊 הקראה חוזרת',getReady:'הכינו את השלטים…',num:'מספר',pvBtn:'📍 הגדרת רגע המפתח',pvTitle:i=>`שאלה ${i}: עצרו את הסרטון ברגע הנכון ולחצו על „סימון”.`,pvTest:'⏪ בדיקה (5 שנ׳ לפני)',pvClear:'מחיקת הרגע',noMark:'עדיין לא סומן רגע מפתח.',playVid:'▶ הפעלת הסרטון',mark:'רגע מפתח (דק:שנ)',markPh:'לדוגמה 1:52',markBtn:'📍 סימון הרגע הזה',marked:t=>'רגע מפתח: '+t,replayMark:'⏪ צפייה חוזרת ברגע (5 שנ׳ לפני)',backQ:'חזרה לשאלה ←',backup:'גיבוי',save:'💾 גיבוי השאלות',restore:'📥 שחזור',bkNote:'הגיבוי כולל את השאלות, התשובות, הקבוצות וההגדרות. הסרטונים לא נכללים: שמרו אותם בתיקייה.',copy:'העתקה',close:'סגירה',bkTitle:'טקסט הגיבוי',bkHint:'העתיקו את הטקסט ושמרו אותו במייל או במסמך.',copied:'הועתק! הדביקו במייל או במסמך.',copyFail:'סמנו את הטקסט והעתיקו (Ctrl+C).',rsTitle:'שחזור גיבוי',rsHint:'הדביקו למטה את טקסט הגיבוי ולחצו על שחזור. השאלות הנוכחיות יוחלפו.',bad:'הטקסט הזה אינו גיבוי תקין.',restored:n=>`${n} שאלות שוחזרו.`,other:'Français'}};
 const COLORS=['#ff6b4a','#ffc93c','#4cc3ff','#8fdc4e','#ff7fc3','#b18cff','#3fd0c9','#ff9f43','#c7d36b','#f78fb3'];
@@ -361,8 +364,12 @@ const KEY='quiz-films-v2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uid=()=>Math.random().toString(36).slice(2,10);
-const newQ=()=>({id:uid(),q:'',a1:'',a2:'',good:1});
-let st={trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב אפרת!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:10},newQ)};
+const newQ=()=>({id:uid(),q:'',a1:'',a2:'',a3:'',a4:'',n:2,good:1});
+const LABS={letters:{he:['א','ב','ג','ד'],fr:['A','B','C','D']},numbers:{he:['1','2','3','4'],fr:['1','2','3','4']}};
+const LB=k=>LABS[st.labStyle||'letters'][st.lang==='fr'?'fr':'he'][k-1];
+const NQ=q=>Math.min(4,Math.max(2,+q.n||2));
+const AQ=(q,k)=>q['a'+k]||'';
+let st={labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב אפרת!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:10},newQ)};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.length<=10&&Array.isArray(s.questions))st=Object.assign(st,s,{lang:s.lang||'he'})}catch(e){}
 if(!st.questions.length)st.questions=[newQ()];
 if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב אפרת!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
@@ -458,17 +465,17 @@ $('fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscree
 /* préparation */
 function renderSetup(){
   $('nTeams').value=String(st.teams.length);applyN();phInfo();
+  $('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
   $('teamNames').innerHTML=st.teams.map((t,i)=>`<label class="f">${T.team} ${i+1}<input data-team="${i}" style="--c:${COLORS[i]}" value="${esc(t.name)}"></label>`).join('');
   $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;$('voice').checked=st.voice;
   const card=(q,i,tr)=>`<div class="qc${tr?' trialc':''}" data-id="${q.id}">
     <div class="num">${tr?'0':i+1}${tr?`<small>${T.trial}</small>`:''}</div>
     <div class="qgrid">
       <label class="f full">${T.question}<textarea rows="2" data-k="q" dir="auto" placeholder="${esc(T.qPh)}">${esc(q.q)}</textarea></label>
-      <label class="f ans">${T.ans} ${T.lab[0]}<input data-k="a1" dir="auto" style="--c:var(--one)" value="${esc(q.a1)}" placeholder="${T.card} ${T.lab[0]}"></label>
-      <label class="f ans">${T.ans} ${T.lab[1]}<input data-k="a2" dir="auto" style="--c:var(--two)" value="${esc(q.a2)}" placeholder="${T.card} ${T.lab[1]}"></label>
+      <label class="f"><span>${T.nAns}</span><select data-nans="1">${[2,3,4].map(v=>`<option ${NQ(q)===v?'selected':''}>${v}</option>`).join('')}</select></label>
+      ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<label class="f ans">${T.ans} ${LB(k)}<input data-k="a${k}" dir="auto" style="--c:${['var(--one)','var(--two)','#ff9fd0','#a6e36f'][k-1]}" value="${esc(AQ(q,k))}" placeholder="${T.card} ${LB(k)}"></label>`).join('')}
       <div class="good">${T.good}
-        <label><input type="radio" name="g${q.id}" value="1" data-k="good" ${q.good===1?'checked':''}>${T.lab[0]}</label>
-        <label><input type="radio" name="g${q.id}" value="2" data-k="good" ${q.good===2?'checked':''}>${T.lab[1]}</label>
+        ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<label><input type="radio" name="g${q.id}" value="${k}" data-k="good" ${q.good===k?'checked':''}>${LB(k)}</label>`).join('')}
       </div>
       <div class="row full"><label class="f">${T.mark}<input data-mark="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.mark!=null?fmt(q.mark):''}" placeholder="${T.markPh}"></label>
       <label class="f">${T.stopL}<input data-stop="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.stop!=null?fmt(q.stop):''}" placeholder="${T.markPh}"></label></div>
@@ -488,7 +495,7 @@ function renderSetup(){
   renderSum();
 }
 function renderSum(){const n=st.questions.length;if(document.activeElement!==$('nq'))$('nq').value=n;
-  const ok=st.questions.filter(q=>q.q.trim()&&q.a1.trim()&&q.a2.trim()).length;
+  const ok=st.questions.filter(q=>q.q.trim()&&Array.from({length:NQ(q)},(_,j)=>AQ(q,j+1).trim()).every(Boolean)).length;
   const f=st.questions.filter(q=>vids[q.id]).length;
   $('sum').textContent=T.sum(n,ok,f)}
 const qOf=el=>{const c=el.closest('.qc');return c&&(c.dataset.id==='trial'?st.trialQ:st.questions.find(q=>q.id===c.dataset.id))};
@@ -497,6 +504,7 @@ $('v-setup').addEventListener('input',e=>{const t=e.target;
   const q=qOf(t);if(!q||!t.dataset.k||t.dataset.k==='good')return;q[t.dataset.k]=t.value;save();renderSum()});
 $('v-setup').addEventListener('change',e=>{const t=e.target;const q=qOf(t);
   if(t.dataset.k==='good'&&q){q.good=+t.value;save()}
+  if(t.dataset.nans&&q){q.n=+t.value;if(q.good>q.n)q.good=1;save();renderSetup()}
   if(t.dataset.mark&&q){const v=parseT(t.value);if(v!==undefined){q.mark=v;save()}t.value=q.mark!=null?fmt(q.mark):''}
   if(t.dataset.stop&&q){const v=parseT(t.value);if(v!==undefined){q.stop=v;save()}t.value=q.stop!=null?fmt(q.stop):''}
   if(t.dataset.file&&q&&t.files[0]){putVid(q.id,t.files[0]);renderSetup()}
@@ -514,6 +522,7 @@ function applyN(){const n=st.teams.length,r=document.documentElement.style;r.set
 $('nTeams').onchange=e=>{const n=+e.target.value;
   const go=()=>{snap();setTeams(n);save();renderSetup()};
   if(n<st.teams.length&&Object.values(st.ans).some(a=>Array.isArray(a)&&a.slice(n).some(x=>x)))ask(T.askTeams(st.teams.length-n),T.del,go,()=>{e.target.value=String(st.teams.length)});else go()};
+$('labS').onchange=e=>{st.labStyle=e.target.value;save();renderSetup()};
 $('pts').onchange=e=>{st.pts=+e.target.value;save()};
 $('timer').onchange=e=>{st.timer=+e.target.value;save()};
 $('nq').onchange=e=>{let n=Math.round(+e.target.value);if(!(n>=1))n=1;if(n>100)n=100;
@@ -521,7 +530,7 @@ $('nq').onchange=e=>{let n=Math.round(+e.target.value);if(!(n>=1))n=1;if(n>100)n
   if(n>len){while(st.questions.length<n)st.questions.push(newQ());save();renderSetup();return}
   if(n<len){const cut=st.questions.slice(n);
     const doCut=()=>{cut.forEach(q=>{delVid(q.id);delAud(q.id)});st.questions.length=n;if(st.cur>=n)st.cur=n-1;save();renderSetup()};
-    if(cut.some(q=>q.q.trim()||q.a1.trim()||q.a2.trim()||vids[q.id]))ask(T.askCut(len-n),T.del,doCut);else doCut()}
+    if(cut.some(q=>q.q.trim()||AQ(q,1).trim()||AQ(q,2).trim()||vids[q.id]))ask(T.askCut(len-n),T.del,doCut);else doCut()}
   e.target.value=st.questions.length};
 $('mno').addEventListener('click',()=>{$('nq').value=st.questions.length});
 /* son : musique de suspense (générée) */
@@ -679,7 +688,7 @@ function openIo(mode){const io=$('io'),tx=$('ioText');$('ioMsg').textContent='';
   $('ioCopy').style.display=mode==='bk'?'':'none';$('ioGo').style.display=mode==='bk'?'none':'';
   tx.readOnly=mode==='bk';
   tx.value=mode==='bk'?JSON.stringify({app:'grand-quiz',v:1,teams:st.teams.map(t=>t.name),pts:st.pts,timer:st.timer,
-    trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,good:q.good,mark:q.mark??null,stop:q.stop??null}))}):'';
+    labStyle:st.labStyle,trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,a3:st.trialQ.a3||'',a4:st.trialQ.a4||'',n:NQ(st.trialQ),good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,a3:q.a3||'',a4:q.a4||'',n:NQ(q),good:q.good,mark:q.mark??null,stop:q.stop??null}))}):'';
   io.classList.add('show');if(mode==='bk')tx.select();else tx.focus()}
 const ioMsg=(t,ok)=>{const m=$('ioMsg');m.textContent=t;m.className='msg '+(ok?'ok':'ko')};
 $('bkBtn').onclick=()=>openIo('bk');
@@ -690,12 +699,13 @@ $('ioCopy').onclick=()=>{const tx=$('ioText');tx.select();
 $('ioGo').onclick=()=>{let d;try{d=JSON.parse($('ioText').value.trim())}catch(e){return ioMsg(T.bad,0)}
   if(!d||d.app!=='grand-quiz'||!Array.isArray(d.questions)||!d.questions.length)return ioMsg(T.bad,0);
   snap();const old=st.questions;
-  st.questions=d.questions.slice(0,100).map((q,i)=>({id:old[i]?old[i].id:uid(),q:String(q.q??''),a1:String(q.a1??''),a2:String(q.a2??''),good:+q.good===2?2:1,mark:typeof q.mark==='number'?q.mark:null,stop:typeof q.stop==='number'?q.stop:null}));
+  st.questions=d.questions.slice(0,100).map((q,i)=>({id:old[i]?old[i].id:uid(),q:String(q.q??''),a1:String(q.a1??''),a2:String(q.a2??''),a3:String(q.a3??''),a4:String(q.a4??''),n:NQ(q),good:Math.min(NQ(q),Math.max(1,+q.good||1)),mark:typeof q.mark==='number'?q.mark:null,stop:typeof q.stop==='number'?q.stop:null}));
   old.slice(st.questions.length).forEach(q=>{delVid(q.id);delAud(q.id)});
   if(Array.isArray(d.teams)){setTeams(Math.min(10,Math.max(2,d.teams.length)));d.teams.slice(0,10).forEach((n,i)=>{st.teams[i].name=String(n??'')})}
   if([1,2,5,10].includes(+d.pts))st.pts=+d.pts;
   if(TIMES.includes(+d.timer))st.timer=+d.timer;
-  if(d.trialQ&&typeof d.trialQ==='object'){const t=d.trialQ;st.trialQ={id:'trial',q:String(t.q??''),a1:String(t.a1??''),a2:String(t.a2??''),good:+t.good===2?2:1,mark:typeof t.mark==='number'?t.mark:null,stop:typeof t.stop==='number'?t.stop:null}}
+  if(d.trialQ&&typeof d.trialQ==='object'){const t=d.trialQ;st.trialQ={id:'trial',q:String(t.q??''),a1:String(t.a1??''),a2:String(t.a2??''),a3:String(t.a3??''),a4:String(t.a4??''),n:NQ(t),good:Math.min(NQ(t),Math.max(1,+t.good||1)),mark:typeof t.mark==='number'?t.mark:null,stop:typeof t.stop==='number'?t.stop:null}}
+  if(d.labStyle==='numbers'||d.labStyle==='letters')st.labStyle=d.labStyle;
   if(st.cur>=st.questions.length)st.cur=0;
   save();renderSetup();ioMsg(T.restored(st.questions.length),1)};
 $('addQ').onclick=()=>{st.questions.push(newQ());save();renderSetup()};
@@ -728,10 +738,10 @@ let qAudio=null;
 function speakQ(q,done){if(qAudio){qAudio.pause();qAudio=null}
   if(auds[q.id]){try{synth&&synth.cancel()}catch(e){}const p=qAudio=new Audio(auds[q.id].url);p.volume=gv();let fin=false;const end=()=>{if(!fin){fin=true;if(qAudio===p)qAudio=null;done&&done()}};
     p.onended=end;p.onerror=end;p.play().catch(end);return true}
-const txt=`${q.q||T.question+' '+(st.cur+1)}. ${T.ans} ${T.lab[0]}: ${q.a1}. ${T.ans} ${T.lab[1]}: ${q.a2}.`;
-  const o1=document.querySelector('.opt.o1'),o2=document.querySelector('.opt.o2');const qlen=(q.q||'').length;
-  const mark=i=>{if(o1)o1.classList.toggle('talk',i===1);if(o2)o2.classList.toggle('talk',i===2)};
-  const ok=say(txt,()=>{mark(0);done&&done()},e=>{const c=e.charIndex||0;const p=txt.indexOf(T.ans+' '+T.lab[1]);mark(c>=p?2:c>qlen+1?1:0)});return ok}
+const parts=Array.from({length:NQ(q)},(_,j)=>`${T.ans} ${LB(j+1)}: ${AQ(q,j+1)}.`);const txt=`${q.q||T.question+' '+(st.cur+1)}. `+parts.join(' ');
+  const opts=[...document.querySelectorAll('.opt')];const starts=parts.map((p,j)=>txt.indexOf(p));
+  const mark=i=>opts.forEach((o,j)=>o.classList.toggle('talk',j+1===i));
+  const ok=say(txt,()=>{mark(0);done&&done()},e=>{const c=e.charIndex||0;let m=0;starts.forEach((p,j)=>{if(c>=p)m=j+1});mark(m)});return ok}
 function phase(p){st.phase=p;let pops=[];const q=curQ();
   if(p==='reveal'){st.rev[q.id]=true;const a=st.ans[q.id]||[];pops=st.teams.map((t,i)=>a[i]===q.good?i:-1).filter(i=>i>=0)}
   save();renderGame(true,pops)}
@@ -770,9 +780,8 @@ function renderStage(q){clearTimer();const s=$('stage');
   const cls=k=>rev?(q.good===k?' win':' dim'):'';
   s.innerHTML=`${!rev&&st.timer?`<div class="timer" id="tm">${tfmt(st.timer)}</div><div class="tbar"><i id="tbi"></i></div>`:''}
     <p class="ques" dir="auto">${(q.q||T.question+' '+(st.cur+1)).split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" style="--d:${i}">${esc(w)}</span>`).join(' ')}</p>
-    <div class="opts">
-      <div class="opt o1${cls(1)}"><span class="big"><small>${T.ans}</small><b class="L1">${T.lab[0]}</b></span><span class="t" dir="auto">${esc(q.a1)}</span></div>
-      <div class="opt o2${cls(2)}"><span class="big"><small>${T.ans}</small><b class="L2">${T.lab[1]}</b></span><span class="t" dir="auto">${esc(q.a2)}</span></div>
+    <div class="opts" style="--oc:${NQ(q)===3?3:2}">
+      ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<div class="opt o${k}${cls(k)}" style="--k:${k-1}"><span class="big"><small>${T.ans}</small><b class="L${k}">${LB(k)}</b></span><span class="t" dir="auto">${esc(AQ(q,k))}</span></div>`).join('')}
     </div>
     <div class="acts">
       ${st.voice?`<button class="ctl" id="reread">${rev?T.readAns:T.reread}</button>`:''}
@@ -788,7 +797,7 @@ function renderStage(q){clearTimer();const s=$('stage');
   if($('reveal'))$('reveal').onclick=doReveal;
   if($('next'))$('next').onclick=next;
   if($('reread'))$('reread').onclick=()=>{stopMusic();const back=()=>{if(st.music&&!loopT){if(st.phase==='vote')thinkMusic();else if(st.phase==='reveal')afterMusic()}};
-    if(rev){const L=T.lab[q.good-1],a=q.good===1?q.a1:q.a2;say(`${T.rightIs} ${T.ans} ${L}: ${a}`,back)}else speakQ(q,back)};
+    if(rev){const L=LB(q.good),a=AQ(q,q.good);say(`${T.rightIs} ${T.ans} ${L}: ${a}`,back)}else speakQ(q,back)};
   s.className='stage';
   if(intro&&!rev){intro=false;s.classList.add('pre');
     const n=st.trial?0:Math.min(st.cur+1,8),P=st.music?5800:3200;
@@ -806,13 +815,13 @@ function renderBoard(pops){pops=pops||[];const q=curQ();const a=st.ans[q.id]||[]
   $('board').innerHTML=st.teams.map((t,i)=>{const rank=1+sc.filter(o=>o>sc[i]).length;const my=a[i];
     let mk='',mc='';
     if(rev&&st.phase==='reveal'){if(my===q.good){mk=T.okM;mc='ok'}else if(my){mk=T.koM;mc='ko'}else{mk=T.noAns}}
-    else if(my){mk=`${T.ans} <b class="L${my}">${T.lab[my-1]}</b>`}
-    const b=n=>`<button class="b${n}${my===n?' sel':my?' off':''}" data-i="${i}" data-n="${n}" ${can?'':'disabled'} aria-pressed="${my===n}"><b class="L${n}">${T.lab[n-1]}</b></button>`;
+    else if(my){mk=`${T.ans} <b class="L${my}">${LB(my)}</b>`}
+    const b=n=>`<button class="b${n}${my===n?' sel':my?' off':''}" data-i="${i}" data-n="${n}" ${can?'':'disabled'} aria-pressed="${my===n}"><b class="L${n}">${LB(n)}</b></button>`;
     return `<div class="team${max>0&&sc[i]===max?' lead':''}" style="--c:${COLORS[i]}">
       <div class="top"><span dir="auto">${esc(t.name)}</span><span class="rk">${T.rank(rank)}</span></div>
       <div class="sc${pops.includes(i)?' pop':''}">${sc[i]}</div>
       <div class="mk ${mc}">${mk}</div>
-      <div class="bt">${b(1)}${b(2)}</div>
+      <div class="bt" style="--bn:${NQ(q)}">${Array.from({length:NQ(q)},(_,j)=>b(j+1)).join('')}</div>
     </div>`}).join('')}
 $('board').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b||b.disabled)return;
   const i=+b.dataset.i,n=+b.dataset.n,q=curQ();
