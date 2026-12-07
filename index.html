@@ -91,7 +91,12 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 .opts{grid-template-columns:repeat(var(--oc,2),minmax(0,1fr))!important}
 .opt .big{font-size:clamp(64px,8vw,130px);font-weight:800;line-height:.9;background:rgba(255,255,255,.5);border-radius:18px;min-width:1.6em;text-align:center;padding:.08em .12em .12em;flex:none}
 .opt .big small{display:block;font-size:clamp(16px,1.6vw,26px);line-height:1.3;font-weight:700}
-.opt .t{font-size:clamp(22px,2.6vw,40px);font-weight:800;line-height:1.1;text-wrap:balance}
+.opt .t{font-size:clamp(22px,2.6vw,40px);font-weight:800;line-height:1.12;text-wrap:balance;flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.opt{min-height:clamp(80px,13vh,150px)}
+.opts[data-n="3"] .opt,.opts[data-n="4"] .opt{min-height:0;padding:clamp(10px,1.4vw,18px)}
+.opts[data-n="3"] .opt .big,.opts[data-n="4"] .opt .big{font-size:clamp(44px,5.2vw,84px)}
+.opts[data-n="3"] .opt .t,.opts[data-n="4"] .opt .t{font-size:clamp(20px,2.2vw,34px)}
+.opts[data-n="4"]{gap:clamp(8px,1.2vw,16px)}
 .opt.dim{opacity:.25;transform:scale(.96)}
 .opt.win{box-shadow:0 0 0 8px #fff,0 0 0 14px var(--ok);transform:scale(1.02)}
 .timer{position:absolute;top:16px;inset-inline-end:20px;font-size:clamp(36px,4vw,60px);font-weight:800;background:#f3f7ff;color:#0b1f45;border-radius:99px;min-width:1.6em;text-align:center;padding:0 14px}
@@ -281,7 +286,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <div class="card">
     <h2 data-t="bankH"></h2>
     <div class="row">
-      <label class="f"><span data-t="bankL"></span><select id="bankLv"><option value="" data-t="lv_none"></option><option value="easy" data-t="lv_easy"></option><option value="mid" data-t="lv_mid"></option><option value="hard" data-t="lv_hard"></option></select></label>
+      <label class="f"><span data-t="bankL"></span><select id="bankLv"><option value="" data-t="lv_none"></option><option value="1" data-t="lv_1"></option><option value="2" data-t="lv_2"></option><option value="3" data-t="lv_3"></option><option value="4" data-t="lv_4"></option><option value="5" data-t="lv_5"></option><option value="6" data-t="lv_6"></option></select></label>
     </div>
     <p class="note" data-t="bankInfo"></p>
   </div>
@@ -372,7 +377,7 @@ good:'Bonne réponse :',filmBtn:'🎬 Film / photo',againImg:'↺ Revoir la phot
 sum:(n,o,f)=>`${n} questions · ${o} complètes · ${f} films choisis`,toVote:'Passer au vote →',
 noFilmStage:'Pas de film pour cette question.<br>Ajoutez-en un dans « Préparer », ou passez directement au vote.',
 again:'↺ Revoir le film',next:'Question suivante →',toFinal:'Voir le classement final 🏆',reveal:'Révéler la bonne réponse',cards:'Cartons !',
-lab:['A','B'],bankH:'🕎 Questions prêtes pour Hanouka',bankL:'Niveau',lv_none:'— Aucun (mes propres questions) —',lv_easy:'Facile',lv_mid:'Moyen',lv_hard:'Avancé',bankInfo:'8 questions par niveau, avec une illustration (sans personnages). Choisir un niveau remplace les questions actuelles ; vous pouvez ensuite les modifier.',bankAsk:l=>`Remplacer les questions par les 8 questions du niveau « ${l} » ?`,bankYes:'Oui, charger',bankNote:'Les questions actuelles (et la question d’essai 0) et leurs films seront remplacés. Les équipes et les photos de l’écran d’ouverture sont gardées. ↷ Annuler permet de revenir en arrière.',optional:'Optionnel',builtinPic:'image prête (illustration)',mgT:'✉️ Envoyer un mail à l’auteur du site',mgNote:'Votre message sera envoyé par mail à l’auteur de ce site.',mgName:'Votre nom',mgMail:'Votre mail (facultatif, pour recevoir une réponse)',mgText:'Message',mgSend:'Envoyer',mgEmpty:'Écrivez un message avant d’envoyer.',mgSending:'Envoi…',mgOk:'Merci ! Le message a été envoyé.',mgFail:'L’envoi n’a pas marché. Vérifiez la connexion Internet et réessayez.',mgNoKey:'L’envoi n’est pas encore configuré.',labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
+lab:['A','B'],bankH:'🕎 Questions prêtes pour Hanouka',bankL:'Niveau',lv_none:'— Aucun (mes propres questions) —',lv_1:'1 – le plus facile',lv_2:'2',lv_3:'3',lv_4:'4',lv_5:'5',lv_6:'6 – experts',bankInfo:'6 niveaux, du plus facile (1) au plus difficile (6). 8 questions par niveau, avec une illustration (sans personnages). Choisir un niveau remplace les questions actuelles ; vous pouvez ensuite les modifier.',bankAsk:l=>`Remplacer les questions par les 8 questions du niveau « ${l} » ?`,bankYes:'Oui, charger',bankNote:'Les questions actuelles (et la question d’essai 0) et leurs films seront remplacés. Les équipes et les photos de l’écran d’ouverture sont gardées. ↷ Annuler permet de revenir en arrière.',optional:'Optionnel',builtinPic:'image prête (illustration)',mgT:'✉️ Envoyer un mail à l’auteur du site',mgNote:'Votre message sera envoyé par mail à l’auteur de ce site.',mgName:'Votre nom',mgMail:'Votre mail (facultatif, pour recevoir une réponse)',mgText:'Message',mgSend:'Envoyer',mgEmpty:'Écrivez un message avant d’envoyer.',mgSending:'Envoi…',mgOk:'Merci ! Le message a été envoyé.',mgFail:'L’envoi n’a pas marché. Vérifiez la connexion Internet et réessayez.',mgNoKey:'L’envoi n’est pas encore configuré.',labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
 askReset:'Recommencer une nouvelle partie ?',resetNote:'Seuls les scores sont remis à zéro et le jeu revient à la question 1. Les questions, les réponses, les films et les photos sont gardés.',yesReset:'Oui, recommencer',askDel:i=>`Supprimer la question ${i} ?`,del:'Supprimer',
 askReplay:'Remettre les scores à zéro et rejouer depuis la question 1 ?',nq:'Nombre de questions',askCut:k=>`Supprimer les ${k} dernières questions ?`,stopL:'Arrêter le film à (min:s)',stopBtn:'⏹ Arrêter le film ici',stopped:t=>'arrêt à '+t,seeRest:'▶ Voir la suite du film',welcome:'Écran d’accueil',wT:'Titre',wA:'Grand chiffre au centre (ex. l’âge : 20)',wS:'Sous-titre',wPrev:'👀 Voir l’accueil',start:'C’est parti ! →',openW:'🕎 Accueil',music:'Musique de suspense avant la question',testMusic:'🎵 Écouter',voice:'Lire la question à voix haute',testVoice:'🔊 Tester la voix',voiceOk:n=>'Voix trouvée : '+n,voiceNo:"Aucune voix française n'est installée sur cet ordinateur.",audBtn:'🎤 Enregistrement',noAud:'Pas d’enregistrement',bulkA:'🎤 Choisir tous les enregistrements d’un coup',sample:'Question numéro un. Êtes-vous prêts ?',reread:'🔊 Relire la question',getReady:'Préparez vos cartons…',num:'numéro',pvBtn:'📍 Régler le moment clé',pvTitle:i=>`Question ${i} : mettez le film sur pause au bon moment, puis cliquez sur « Marquer ».`,pvTest:'⏪ Tester (5 s avant)',pvClear:'Effacer le moment',noMark:'Pas encore de moment clé.',playVid:'▶ Lancer le film',mark:'Moment clé (min:s)',markPh:'ex. 1:52',markBtn:'📍 Marquer ce moment',marked:t=>'Moment clé : '+t,replayMark:'⏪ Revoir le moment (5 s avant)',backQ:'Retour à la question →',backup:'Sauvegarde',save:'💾 Sauvegarder les questions',restore:'📥 Restaurer',bkNote:"La sauvegarde contient les questions, les réponses, les équipes et les réglages. Les films ne sont pas inclus : gardez-les dans un dossier.",copy:'Copier',close:'Fermer',bkTitle:'Texte de sauvegarde',bkHint:'Copiez ce texte et gardez-le dans un mail ou un document.',copied:'Copié ! Collez-le dans un mail ou un document.',copyFail:'Sélectionnez le texte et copiez-le (Ctrl+C).',rsTitle:'Restaurer une sauvegarde',rsHint:'Collez le texte de sauvegarde ci-dessous, puis cliquez sur Restaurer. Les questions actuelles seront remplacées.',bad:"Ce texte n'est pas une sauvegarde valide.",restored:n=>`${n} questions restaurées.`,other:'עברית'},
 he:{title:'החידון הגדול',setup:'הכנה',play:'משחק',fs:'⛶ מסך מלא',teams:'הקבוצות',team:'קבוצה',pts:'נקודות לתשובה נכונה',timer:'זמן הצבעה',noTimer:'ללא שעון',sec:'שנ׳',min:'דק׳',
@@ -384,7 +389,7 @@ good:'התשובה הנכונה:',filmBtn:'🎬 סרטון / תמונה',againIm
 sum:(n,o,f)=>`${n} שאלות · ${o} מלאות · ${f} סרטונים נבחרו`,toVote:'מעבר להצבעה ←',
 noFilmStage:'אין סרטון לשאלה הזו.<br>אפשר להוסיף סרטון ב„הכנה", או לעבור ישר להצבעה.',
 again:'↺ צפייה חוזרת בסרטון',next:'השאלה הבאה ←',toFinal:'🏆 לדירוג הסופי',reveal:'חשיפת התשובה הנכונה',cards:'שלטים למעלה!',
-lab:['א','ב'],bankH:'🕎 שאלות מוכנות לחנוכה',bankL:'רמה',lv_none:'— ללא (השאלות שלי) —',lv_easy:'קל',lv_mid:'בינוני',lv_hard:'מתקדם',bankInfo:'8 שאלות לכל רמה, עם איור (בלי דמויות). בחירת רמה מחליפה את השאלות הנוכחיות; אחר כך אפשר לערוך אותן.',bankAsk:l=>`להחליף את השאלות ב־8 השאלות של רמת „${l}”?`,bankYes:'כן, לטעון',bankNote:'השאלות הנוכחיות (כולל שאלת הניסיון 0) והסרטונים שלהן יוחלפו. הקבוצות ותמונות מסך הפתיחה נשמרות. ↷ ביטול מחזיר אחורה.',optional:'אופציונלי',builtinPic:'תמונה מוכנה (איור)',mgT:'✉️ שליחת מייל ליוצר האתר',mgNote:'ההודעה תישלח במייל ליוצר האתר.',mgName:'השם שלך',mgMail:'המייל שלך (לא חובה, כדי לקבל תשובה)',mgText:'הודעה',mgSend:'שליחה',mgEmpty:'כתבו הודעה לפני השליחה.',mgSending:'שולח…',mgOk:'תודה! ההודעה נשלחה.',mgFail:'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.',mgNoKey:'השליחה עדיין לא הוגדרה.',labS:'סימון התשובות',nAns:'מספר תשובות',finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
+lab:['א','ב'],bankH:'🕎 שאלות מוכנות לחנוכה',bankL:'רמה',lv_none:'— ללא (השאלות שלי) —',lv_1:'1 – הכי קל',lv_2:'2',lv_3:'3',lv_4:'4',lv_5:'5',lv_6:'6 – מומחים',bankInfo:'6 רמות, מהקלה (1) ועד הקשה ביותר (6). 8 שאלות לכל רמה, עם איור (בלי דמויות). בחירת רמה מחליפה את השאלות הנוכחיות; אחר כך אפשר לערוך אותן.',bankAsk:l=>`להחליף את השאלות ב־8 השאלות של רמת „${l}”?`,bankYes:'כן, לטעון',bankNote:'השאלות הנוכחיות (כולל שאלת הניסיון 0) והסרטונים שלהן יוחלפו. הקבוצות ותמונות מסך הפתיחה נשמרות. ↷ ביטול מחזיר אחורה.',optional:'אופציונלי',builtinPic:'תמונה מוכנה (איור)',mgT:'✉️ שליחת מייל ליוצר האתר',mgNote:'ההודעה תישלח במייל ליוצר האתר.',mgName:'השם שלך',mgMail:'המייל שלך (לא חובה, כדי לקבל תשובה)',mgText:'הודעה',mgSend:'שליחה',mgEmpty:'כתבו הודעה לפני השליחה.',mgSending:'שולח…',mgOk:'תודה! ההודעה נשלחה.',mgFail:'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.',mgNoKey:'השליחה עדיין לא הוגדרה.',labS:'סימון התשובות',nAns:'מספר תשובות',finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
 askReset:'להתחיל משחק חדש?',resetNote:'רק הניקוד מתאפס והמשחק חוזר לשאלה 1. השאלות, התשובות, הסרטונים והתמונות נשמרים.',yesReset:'כן, להתחיל מחדש',askDel:i=>`למחוק את שאלה ${i}?`,del:'מחיקה',
 askReplay:'לאפס את הניקוד ולשחק שוב משאלה 1?',nq:'מספר שאלות',askCut:k=>`למחוק את ${k} השאלות האחרונות?`,stopL:'עצירת הסרטון ב־(דק:שנ)',stopBtn:'⏹ לעצור את הסרטון כאן',stopped:t=>'עצירה ב־'+t,seeRest:'▶ לראות את ההמשך',welcome:'מסך פתיחה',wT:'כותרת',wA:'מספר גדול במרכז (למשל הגיל: 20)',wS:'שורה מתחת',wPrev:'👀 תצוגת מסך הפתיחה',start:'מתחילים! ←',openW:'🕎 מסך פתיחה',music:'מוזיקת מתח לפני השאלה',testMusic:'🎵 האזנה',voice:'הקראת השאלה בקול',testVoice:'🔊 בדיקת הקול',voiceOk:n=>'נמצא קול: '+n,voiceNo:'לא מותקן במחשב הזה קול בעברית.',audBtn:'🎤 הקלטת השאלה',noAud:'אין הקלטה',bulkA:'🎤 בחירת כל ההקלטות בבת אחת',sample:'שאלה מספר אחת. אתם מוכנים?',reread:'🔊 הקראה חוזרת',getReady:'הכינו את השלטים…',num:'מספר',pvBtn:'📍 הגדרת רגע המפתח',pvTitle:i=>`שאלה ${i}: עצרו את הסרטון ברגע הנכון ולחצו על „סימון”.`,pvTest:'⏪ בדיקה (5 שנ׳ לפני)',pvClear:'מחיקת הרגע',noMark:'עדיין לא סומן רגע מפתח.',playVid:'▶ הפעלת הסרטון',mark:'רגע מפתח (דק:שנ)',markPh:'לדוגמה 1:52',markBtn:'📍 סימון הרגע הזה',marked:t=>'רגע מפתח: '+t,replayMark:'⏪ צפייה חוזרת ברגע (5 שנ׳ לפני)',backQ:'חזרה לשאלה ←',backup:'גיבוי',save:'💾 גיבוי השאלות',restore:'📥 שחזור',bkNote:'הגיבוי כולל את השאלות, התשובות, הקבוצות וההגדרות. הסרטונים לא נכללים: שמרו אותם בתיקייה.',copy:'העתקה',close:'סגירה',bkTitle:'טקסט הגיבוי',bkHint:'העתיקו את הטקסט ושמרו אותו במייל או במסמך.',copied:'הועתק! הדביקו במייל או במסמך.',copyFail:'סמנו את הטקסט והעתיקו (Ctrl+C).',rsTitle:'שחזור גיבוי',rsHint:'הדביקו למטה את טקסט הגיבוי ולחצו על שחזור. השאלות הנוכחיות יוחלפו.',bad:'הטקסט הזה אינו גיבוי תקין.',restored:n=>`${n} שאלות שוחזרו.`,other:'Français'}};
 const COLORS=['#ff6b4a','#ffc93c','#4cc3ff','#8fdc4e','#ff7fc3','#b18cff','#3fd0c9','#ff9f43','#c7d36b','#f78fb3'];
@@ -517,7 +522,7 @@ $('mgForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('mg
 /* illustrations originales (sans personnages) pour les questions prêtes */
 const PICS=(()=>{
 const G='#f5c542',B1='#0b1f45',B2='#1a4a9c',W='#f3f7ff';
-const wrap=(inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${B2}"/><stop offset="1" stop-color="${B1}"/></radialGradient><radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8c1a"/></radialGradient><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d49a1f"/></linearGradient></defs><rect width="800" height="500" fill="url(#bg)"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*89)%240}" r="${1+i%3}" fill="${W}" opacity=".5"/>`).join('')}${inner}</svg>`;
+const wrap=(inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter><filter id="blur"><feGaussianBlur stdDeviation="6"/></filter><radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${B2}"/><stop offset="1" stop-color="${B1}"/></radialGradient><radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8c1a"/></radialGradient><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d49a1f"/></linearGradient></defs><rect width="800" height="500" fill="url(#bg)"/><g opacity=".16">${Array.from({length:18},(_,i)=>`<path d="M400 250L${400+700*Math.cos(i*Math.PI/9)} ${250+700*Math.sin(i*Math.PI/9)}L${400+700*Math.cos(i*Math.PI/9+.09)} ${250+700*Math.sin(i*Math.PI/9+.09)}Z" fill="#ffe9a8"/>`).join('')}</g><g filter="url(#blur)">${Array.from({length:16},(_,i)=>`<circle cx="${(i*173+40)%800}" cy="${(i*97+30)%480}" r="${10+(i*7)%22}" fill="${i%3?'#7fb0ff':'#ffd76a'}" opacity=".22"/>`).join('')}</g>${Array.from({length:46},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*89)%260}" r="${.8+i%3*.7}" fill="${W}" opacity="${.35+(i%4)*.15}"/>`).join('')}<ellipse cx="400" cy="250" rx="300" ry="200" fill="url(#halo)"/><ellipse cx="400" cy="470" rx="330" ry="40" fill="#000" opacity=".25"/><g filter="url(#sh)">${inner}</g><rect width="800" height="500" fill="url(#vig)"/><rect x="10" y="10" width="780" height="480" rx="22" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".85"/>${[[34,34],[766,34],[34,466],[766,466]].map(([x,y])=>`<path d="M${x} ${y-12}L${x+4} ${y-4}L${x+12} ${y}L${x+4} ${y+4}L${x} ${y+12}L${x-4} ${y+4}L${x-12} ${y}L${x-4} ${y-4}Z" fill="#ffe08a"/>`).join('')}</svg>`;
 const flame=(x,y,s=1)=>`<ellipse cx="${x}" cy="${y}" rx="${9*s}" ry="${16*s}" fill="url(#fl)"/><ellipse cx="${x}" cy="${y}" rx="${26*s}" ry="${30*s}" fill="#ffd25a" opacity=".18"/>`;
 const menorah=(n,cx=400,top=150)=>{let h='';const xs=Array.from({length:9},(_,i)=>cx-240+i*60);
   xs.forEach((x,i)=>{if(i===4)return;const dy=Math.abs(i-4)*26;h+=`<path d="M${x} ${top+110} Q${x} ${top+110+dy} ${cx} ${top+110+dy}" fill="none" stroke="url(#gold)" stroke-width="9"/>`});
@@ -537,18 +542,22 @@ const olive=()=>`<path d="M200 380Q400 220 620 120" stroke="#5b7a2a" stroke-widt
 const crown=()=>`<path d="M230 360L250 170L330 260L400 140L470 260L550 170L570 360Z" fill="url(#gold)" stroke="#a8761a" stroke-width="8"/><rect x="230" y="350" width="340" height="50" rx="10" fill="url(#gold)" stroke="#a8761a" stroke-width="8"/>${[300,400,500].map(x=>`<circle cx="${x}" cy="375" r="13" fill="#c0122d"/>`).join('')}`;
 const hills=()=>`<path d="M0 420Q150 250 320 380T640 330T800 360V500H0Z" fill="#2c6b3f"/><path d="M0 460Q200 340 420 440T800 420V500H0Z" fill="#3f8a52"/>${[[250,360],[300,350],[350,362]].map(([x,y])=>`<rect x="${x-22}" y="${y-40}" width="44" height="40" fill="#e9dcc0"/><path d="M${x-28} ${y-40}L${x} ${y-64}L${x+28} ${y-40}Z" fill="#b5651d"/>`).join('')}<circle cx="640" cy="130" r="50" fill="#ffe8a3"/>`;
 const letters=()=>['נ','ג','ה','פ'].map((l,j)=>{const i=3-j;return `<rect x="${130+i*145}" y="170" width="120" height="150" rx="18" fill="#2f6fe0" stroke="url(#gold)" stroke-width="7"/><text x="${190+i*145}" y="285" text-anchor="middle" font-size="100" font-weight="800" fill="${G}" font-family="Rubik,Arial">${l}</text>`}).join('');
+const elephant=()=>`<ellipse cx="420" cy="300" rx="170" ry="110" fill="#8e98aa"/><ellipse cx="270" cy="250" rx="85" ry="80" fill="#9aa4b6"/><path d="M215 280q-40 60-10 130q10 18 25 6q-20-60 10-110z" fill="#9aa4b6"/><ellipse cx="300" cy="235" rx="55" ry="70" fill="#7f899b"/><circle cx="250" cy="232" r="8" fill="#1d2433"/><path d="M232 300q-20 20-48 18" stroke="#f3f7ff" stroke-width="10" stroke-linecap="round" fill="none"/>${[300,370,470,540].map(x=>`<rect x="${x-24}" y="370" width="48" height="80" rx="12" fill="#8e98aa"/>`).join('')}<path d="M380 200h120l-10 -60h-100z" fill="#c0122d" stroke="url(#gold)" stroke-width="6"/><path d="M590 300q40 10 30 60" stroke="#8e98aa" stroke-width="10" fill="none"/>`;
 const one=()=>menorah(0)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial">?</text>`;
-const lib={menorah8:()=>menorah(8),shamash:()=>menorah(0),sufg:()=>sufg(),dreidel:()=>dreidel(),letters:()=>letters(),days:()=>cal('חנוכה','8 ?'),jug:()=>jug(),kislev:()=>cal('חודש','?'),date:()=>cal('כסלו','?'),shield:()=>shield(),hammer:()=>hammer(),columns:()=>columns(),jug8:()=>jug(400,300,'8 ?'),siddur:()=>book('על הניסים'),hallel:()=>book('הלל'),door:()=>door(),crown:()=>crown(),hills:()=>hills(),word:()=>book('חנוכה = ?'),scroll:()=>book('?'),talmud:()=>book('גמרא'),sum:()=>menorah(8)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial" direction="ltr">1+2+…+8 = ?</text>`,olive:()=>olive(),first:()=>one()};
+const lib={menorah8:()=>menorah(8),shamash:()=>menorah(0),sufg:()=>sufg(),dreidel:()=>dreidel(),letters:()=>letters(),days:()=>cal('חנוכה','8 ?'),jug:()=>jug(),kislev:()=>cal('חודש','?'),date:()=>cal('כסלו','?'),shield:()=>shield(),hammer:()=>hammer(),columns:()=>columns(),jug8:()=>jug(400,300,'8 ?'),siddur:()=>book('על הניסים'),hallel:()=>book('הלל'),door:()=>door(),crown:()=>crown(),hills:()=>hills(),word:()=>book('חנוכה = ?'),scroll:()=>book('?'),talmud:()=>book('גמרא'),sum:()=>menorah(8)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial" direction="ltr">1+2+…+8 = ?</text>`,olive:()=>olive(),first:()=>one(),elephant:()=>elephant(),seal:()=>jug(400,300,'✡'),light:()=>menorah(1)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial">?</text>`,greekcoin:()=>`<circle cx="400" cy="260" r="150" fill="url(#gold)" stroke="#a8761a" stroke-width="10"/><circle cx="400" cy="260" r="122" fill="none" stroke="#a8761a" stroke-width="4" stroke-dasharray="6 8"/>`+crown().replace(/<path d="M230/,'<path transform="translate(140,95) scale(.65)" d="M230').replace(/<rect x="230"/,'<rect transform="translate(140,95) scale(.65)" x="230"').replace(/<circle cx="(\d+)" cy="375"/g,(m,x)=>`<circle transform="translate(140,95) scale(.65)" cx="${x}" cy="375"`)};
 const cache={};
 return k=>{if(!lib[k])return '';if(!cache[k])cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wrap(lib[k]()));return cache[k]};})();
 
 /* 24 questions prêtes pour Hanouka (3 niveaux × 8). good = numéro de la bonne réponse */
 const BANK_TRIAL={
- easy:{q:'מה פירוש האותיות נ ג ה פ שעל הסביבון?',a:['נס גדול היה פה','נר גדול הדליקו פה','נס גדול היה שם','נרות גדולים פה'],good:1,pic:'letters'},
- mid:{q:'כמה נרות מדליקים בלילה החמישי (בלי השמש)?',a:['4','5','6','8'],good:2,pic:'menorah8'},
- hard:{q:'האם אומרים תחנון בימי החנוכה?',a:['לא','כן','רק בשבת','רק בלילה'],good:1,pic:'siddur'}};
+ 1:{q:'מה פירוש האותיות נ ג ה פ שעל הסביבון?',a:['נס גדול היה פה','נר גדול הדליקו פה','נס גדול היה שם','נרות גדולים פה'],good:1,pic:'letters'},
+ 2:{q:'כמה נרות מדליקים בלילה החמישי (בלי השמש)?',a:['4','5','6','8'],good:2,pic:'menorah8'},
+ 3:{q:'האם אומרים תחנון בימי החנוכה?',a:['לא','כן','רק בשבת','רק בלילה'],good:1,pic:'siddur'},
+ 4:{q:'באיזה צד של החנוכייה מניחים את הנר של הלילה הראשון?',a:['בצד ימין','בצד שמאל','באמצע','לא משנה'],good:1,pic:'light'},
+ 5:{q:'מאיזה נר מתחילים להדליק בכל לילה?',a:['מהנר הישן','מהנר החדש (השמאלי)','מהאמצע','לא משנה'],good:2,pic:'menorah8'},
+ 6:{q:'באיזו שפה נכתבה במקור „מגילת אנטיוכוס”?',a:['ארמית','יוונית','לטינית','ערבית'],good:1,pic:'scroll'}};
 const BANK={
-easy:[
+1:[
  {q:'באיזה תאריך מתחיל חג החנוכה?',a:['כ״ה בכסלו','כ״ה בטבת','ט״ו בכסלו','א׳ בטבת'],good:1,pic:'date'},
  {q:'מי פתח במרד נגד היוונים?',a:['יהודה המכבי','מתתיהו','יוחנן כהן גדול','שמעון'],good:2,pic:'shield'},
  {q:'נגד איזו ממלכה נלחמו המכבים?',a:['היוונים (הסלווקים)','הרומאים','הפרסים','המצרים'],good:1,pic:'columns'},
@@ -557,7 +566,7 @@ easy:[
  {q:'באיזה צד של הפתח מניחים את החנוכייה, כשמדליקים בפתח?',a:['מימין, ליד המזוזה','משמאל, מול המזוזה','מעל הפתח','בפנים, באמצע החדר'],good:2,pic:'door'},
  {q:'לפי אחד ההסברים, מה פירוש המילה „מכבי”?',a:['פטיש','מגן','חרב','אריה'],good:1,pic:'hammer'},
  {q:'כמה נרות מדליקים בסך הכול בכל ימי החנוכה (בלי השמש)?',a:['44','36','32','40'],good:2,pic:'sum'}],
-mid:[
+2:[
  {q:'מי היה המלך היווני שגזר גזרות על היהודים?',a:['אנטיוכוס','אלכסנדר מוקדון','תלמי','דריווש'],good:1,pic:'crown'},
  {q:'באיזה מקום גר מתתיהו כשפתח במרד?',a:['חברון','מודיעין','בית לחם','יריחו'],good:2,pic:'hills'},
  {q:'באיזו מסכת בגמרא מסופר נס פך השמן?',a:['מסכת שבת','מסכת ברכות','מסכת פסחים','מסכת מגילה'],good:1,pic:'talmud'},
@@ -566,7 +575,7 @@ mid:[
  {q:'כמה זמן, לפחות, צריכים הנרות לדלוק לפי ההלכה?',a:['שעה','חצי שעה','כל הלילה','עשר דקות'],good:2,pic:'shamash'},
  {q:'באיזה גובה מצווה להניח את החנוכייה לכתחילה?',a:['למעלה משלושה טפחים ולמטה מעשרה','למעלה מעשרים אמה','על הרצפה','בגובה העיניים'],good:1,pic:'menorah8'},
  {q:'איך נקראת משפחתו של מתתיהו?',a:['בית דוד','החשמונאים','בית הורדוס','בני צדוק'],good:2,pic:'scroll'}],
-hard:[
+3:[
  {q:'בערב שבת חנוכה, מה מדליקים קודם?',a:['נרות חנוכה','נרות שבת','מדליקים יחד','אין סדר'],good:1,pic:'shamash'},
  {q:'איזו ברכה מוסיפים רק בלילה הראשון?',a:['הגומל','שהחיינו','בורא מאורי האש','שעשה לי כל צרכי'],good:2,pic:'first'},
  {q:'כמה ברכות מברכים בלילה הראשון של חנוכה?',a:['3','2','1','4'],good:1,pic:'menorah8'},
@@ -574,7 +583,34 @@ hard:[
  {q:'איזו פרשה קוראים בתורה בימי החנוכה?',a:['פרשת הנשיאים','פרשת בראשית','שירת הים','עשרת הדיברות'],good:1,pic:'scroll'},
  {q:'מה ההפטרה בשבת חנוכה?',a:['חזון ישעיהו','„רני ושמחי” (זכריה)','„נחמו נחמו”','„שובה ישראל”'],good:2,pic:'siddur'},
  {q:'לפי ראשי התיבות בפיוט „מעוז צור”, מה שם המחבר?',a:['מרדכי','משה','מנחם','מאיר'],good:1,pic:'word'},
- {q:'כמה רחוק מהפתח מניחים את החנוכייה לכתחילה?',a:['באמצע החדר','בטפח הסמוך לפתח','על אדן החלון בלבד','שלושה מטרים מהפתח'],good:2,pic:'door'}]};
+ {q:'כמה רחוק מהפתח מניחים את החנוכייה לכתחילה?',a:['באמצע החדר','בטפח הסמוך לפתח','על אדן החלון בלבד','שלושה מטרים מהפתח'],good:2,pic:'door'}],
+4:[
+ {q:'מי מאחי יהודה המכבי נהרג כשפיל נפל עליו בקרב?',a:['אלעזר','יונתן','שמעון','יוחנן'],good:1,pic:'elephant'},
+ {q:'באיזה קרב נפל יהודה המכבי?',a:['בית חורון','אלעשה','עמאוס','בית צור'],good:2,pic:'hills'},
+ {q:'כמה בנים היו למתתיהו?',a:['5','3','7','12'],good:1,pic:'shield'},
+ {q:'באיזה מקום ניצח יהודה המכבי את צבאו של סרון?',a:['עמאוס','בית חורון','אלעשה','מודיעין'],good:2,pic:'hills'},
+ {q:'מה מברך מי שרואה נר חנוכה, ולא הדליק ולא הדליקו עליו?',a:['שעשה ניסים','להדליק נר של חנוכה','בורא מאורי האש','אין ברכה'],good:1,pic:'shamash'},
+ {q:'נר חנוכה שכבה לפני שעברה חצי שעה – מה הדין?',a:['חובה להדליקו שוב ולברך','אין חובה להדליקו שוב','צריך להדליק מחדש את כל הנרות','מדליקים פעמיים למחרת'],good:2,pic:'light'},
+ {q:'האם מותר להשתמש לאור נרות חנוכה?',a:['אסור','מותר','מותר רק לקריאה','מותר רק בשבת'],good:1,pic:'menorah8'},
+ {q:'לפי המסקנה בגמרא, מה עושה את המצווה?',a:['ההנחה עושה מצווה','ההדלקה עושה מצווה','שתיהן יחד','תלוי במנהג'],good:2,pic:'talmud'}],
+5:[
+ {q:'מהו עיקר מצוות נר חנוכה לפי הגמרא?',a:['נר איש וביתו','נר לכל אחד מבני הבית','שמונה נרות בכל לילה','נר אחד לכל העיר'],good:1,pic:'shamash'},
+ {q:'באיזה פרק במסכת שבת נמצאת סוגיית נר חנוכה?',a:['כירה','במה מדליקין','המצניע','במה בהמה'],good:2,pic:'talmud'},
+ {q:'מה הטעם שמדליקים בפתח הבית ולא בפנים?',a:['פרסומי ניסא','שלא יכבה הנר','כדי לשמור על הבית','כדי שיהיה חם'],good:1,pic:'door'},
+ {q:'באיזה יום של חנוכה קוראים „זאת חנוכת המזבח”?',a:['ביום הראשון','ביום השמיני','ביום החמישי','בשבת חנוכה'],good:2,pic:'scroll'},
+ {q:'למי שאין כסף לשניהם – מה קודם: נר שבת או נר חנוכה?',a:['נר שבת','נר חנוכה','שניהם שווים','תלוי במנהג'],good:1,pic:'light'},
+ {q:'ומה קודם: יין לקידוש או נר חנוכה?',a:['יין לקידוש','נר חנוכה','לחם משנה','אין עדיפות'],good:2,pic:'jug'},
+ {q:'באיזה מקום ניצח יהודה המכבי את גורגיאס?',a:['עמאוס','אלעשה','בית זכריה','בית חורון'],good:1,pic:'shield'},
+ {q:'באיזה תאריך נחגג בעבר „יום ניקנור”?',a:['כ״ה בכסלו','י״ג באדר','ט״ו באב','ל׳ בכסלו'],good:2,pic:'date'}],
+6:[
+ {q:'עד מתי אפשר להדליק לכתחילה, לפי לשון הגמרא?',a:['עד שתכלה רגל מן השוק','עד חצות','עד עלות השחר','עד השקיעה'],good:1,pic:'door'},
+ {q:'מעל איזה גובה נר חנוכה פסול?',a:['עשרה טפחים','עשרים אמה','שלושה טפחים','מאה אמה'],good:2,pic:'menorah8'},
+ {q:'מה הקושיה המפורסמת של „הבית יוסף” על ימי החנוכה?',a:['למה שמונה ימים ולא שבעה','למה מדליקים בלילה','למה אין מגילה','למה אוכלים בשמן'],good:1,pic:'jug8'},
+ {q:'מי מלך בממלכה הסלווקית לפני אנטיוכוס הרביעי?',a:['אלכסנדר מוקדון','סלווקוס הרביעי','תלמי השני','פומפיוס'],good:2,pic:'greekcoin'},
+ {q:'מה כינויו של אנטיוכוס הרביעי?',a:['אפיפנס','הגדול','השלישי','הצדיק'],good:1,pic:'crown'},
+ {q:'מי היה הכהן הגדול המתייוון שקנה את הכהונה מאנטיוכוס?',a:['אלקימוס','יאסון','שמעון הצדיק','חוניו השלישי'],good:2,pic:'columns'},
+ {q:'בערך באיזו שנה (לפני הספירה) פרץ מרד החשמונאים?',a:['167','70','200','63'],good:1,pic:'hills'},
+ {q:'מי היה הראשון מבית חשמונאי שהוכתר כמלך?',a:['יוחנן הורקנוס','יהודה אריסטובולוס','שמעון','יונתן'],good:2,pic:'crown'}]};
 
 const media=q=>vids[q.id]||(q.pic&&PICS(q.pic)?{url:PICS(q.pic),img:true,name:''}:null);
 function loadBank(lv){const B=BANK[lv];if(!B)return;
@@ -582,7 +618,7 @@ function loadBank(lv){const B=BANK[lv];if(!B)return;
     st.questions=B.map(b=>({id:uid(),q:b.q,a1:b.a[0],a2:b.a[1],a3:b.a[2],a4:b.a[3],n:4,good:b.good,pic:b.pic,mark:null,stop:null}));
     const t=BANK_TRIAL[lv];if(t){delVid('trial');st.trialQ={id:'trial',q:t.q,a1:t.a[0],a2:t.a[1],a3:t.a[2],a4:t.a[3],n:4,good:t.good,pic:t.pic,mark:null,stop:null}}
     st.bank=lv;st.cur=0;st.trial=false;st.phase='film';st.ans={};st.rev={};save();renderSetup()};
-  ask(T.bankAsk(T['lv_'+lv]),T.bankYes,go,()=>{$('bankLv').value=''},{safe:true,note:T.bankNote})}
+  ask(T.bankAsk(T['lv_'+lv].replace(/ .*/,'')),T.bankYes,go,()=>{$('bankLv').value=''},{safe:true,note:T.bankNote})}
 let onNo=null;
 function ask(text,yes,fn,no,opt){opt=opt||{};$('mtext').textContent=text;$('mnote').textContent=opt.note||'';$('mnote').style.display=opt.note?'':'none';$('myes').textContent=yes;$('myes').className=opt.safe?'gold':'no';$('mhelp').style.display=opt.note?'':'none';onYes=fn;onNo=no||null;$('modal').classList.add('show')}
 $('mhelp').onclick=()=>openHelp(st.lang);
@@ -601,7 +637,7 @@ $('fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscree
 /* préparation */
 function renderSetup(){
   $('nTeams').value=String(st.teams.length);applyN();phInfo();
-  $('bankLv').value=st.bank||'';
+  $('bankLv').value={easy:'1',mid:'2',hard:'3'}[st.bank]||st.bank||'';
   $('nAns').value=String(NQ());$('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
   $('teamNames').innerHTML=st.teams.map((t,i)=>`<label class="f">${T.team} ${i+1}<input data-team="${i}" style="--c:${COLORS[i]}" value="${esc(t.name)}"></label>`).join('');
   $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;
@@ -895,6 +931,10 @@ const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%6
 const parseT=v=>{v=String(v).trim();if(!v)return null;const p=v.split(/[:.,]/).map(Number);if(p.some(isNaN))return undefined;return p.length===1?p[0]:p[0]*60+p[1]};
 function theatre(s){s.classList.add('theatre');try{const d=document;if(!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=$('stage');if(s)s.classList.remove('theatre')}});
+function fitAnswers(){document.querySelectorAll('.opt .t').forEach(t=>{t.style.fontSize='';const o=t.closest('.opt');let f=parseFloat(getComputedStyle(t).fontSize),n=0;
+  const maxH=Math.max(o.clientHeight,window.innerHeight*.2);
+  while(n<30&&f>14&&(t.scrollWidth>t.clientWidth+1||t.scrollHeight>maxH-8)){f-=1.5;t.style.fontSize=f+'px';n++}})}
+window.addEventListener('resize',()=>{clearTimeout(window.__fa);window.__fa=setTimeout(fitAnswers,120)});
 function renderStage(q){clearTimer();const s=$('stage');
   if(st.phase==='film'){const v=media(q);const rp=replay;replay=null;
     if(!v){intro=!rp;phase(rp?rp.back:'vote');return}
@@ -922,7 +962,7 @@ function renderStage(q){clearTimer();const s=$('stage');
   const cls=k=>rev?(q.good===k?' win':' dim'):'';
   s.innerHTML=`${!rev&&st.timer?`<div class="timer" id="tm">${tfmt(st.timer)}</div><div class="tbar"><i id="tbi"></i></div>`:''}
     <p class="ques" dir="auto">${(q.q||T.question+' '+(st.cur+1)).split(/\s+/).filter(Boolean).map((w,i)=>`<span class="w" style="--d:${i}">${esc(w)}</span>`).join(' ')}</p>
-    <div class="opts" style="--oc:${NQ(q)===3?3:2}">
+    <div class="opts" data-n="${NQ(q)}" style="--oc:${NQ(q)===3?3:2}">
       ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<div class="opt o${k}${cls(k)}" style="--k:${k-1}"><span class="big"><small>${T.ans}</small><b class="L${k}">${LB(k)}</b></span><span class="t" dir="auto">${esc(AQ(q,k))}</span></div>`).join('')}
     </div>
     <div class="acts">
@@ -932,6 +972,7 @@ function renderStage(q){clearTimer();const s=$('stage');
       ${rev?`<button class="main" id="next">${st.trial?T.endTrial:st.cur<st.questions.length-1?T.next:T.toFinal}</button>`
            :`<button class="main" id="reveal">${T.reveal}</button>`}
     </div>`;
+  requestAnimationFrame(fitAnswers);setTimeout(fitAnswers,1600);
   if($('again'))$('again').onclick=()=>{replay={from:0,back:st.phase};phase('film')};
   if($('seeRest'))$('seeRest').onclick=()=>{replay={from:Math.max(0,q.stop-2),back:'reveal',full:true};phase('film')};
   if($('againMark'))$('againMark').onclick=()=>{replay={from:Math.max(0,q.mark-5),back:st.phase};phase('film')};
