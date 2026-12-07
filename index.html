@@ -373,10 +373,10 @@ const LABS={letters:{he:['א','ב','ג','ד'],fr:['A','B','C','D']},numbers:{he:
 const LB=k=>LABS[st.labStyle||'letters'][st.lang==='fr'?'fr':'he'][k-1];
 const NQ=q=>Math.min(4,Math.max(2,+st.nAns||2));
 const AQ=(q,k)=>q['a'+k]||'';
-let st={nAns:2,labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב רחל!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
+let st={nAns:2,labStyle:'letters',trial:false,trialQ:{id:'trial',q:'באיזה חג רחל נולדה?',a1:'פורים',a2:'חנוכה',good:2},vol:80,muted:false,wTitle:'מזל טוב רחל!',wAge:'20',wSub:'חידון יום ההולדת · חנוכה שמח',music:true,voice:true,ans:{},rev:{},lang:'he',view:'setup',pts:1,timer:10,cur:0,phase:'film',teams:COLORS.slice(0,5).map((c,i)=>({name:'קבוצה '+(i+1),score:0,mark:null})),questions:Array.from({length:8},newQ)};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length>=2&&s.teams.length<=10&&Array.isArray(s.questions))st=Object.assign(st,s,{lang:s.lang||'he'})}catch(e){}
 if(!st.questions.length)st.questions=[newQ()];
-if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג אפרת נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב רחל!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
+if(!st.ans||typeof st.ans!=='object')st.ans={};if(st.music===undefined)st.music=true;if(!st.trialQ)st.trialQ={id:'trial',q:'באיזה חג רחל נולדה?',a1:'פורים',a2:'חנוכה',good:2};if(st.wTitle===undefined){st.wTitle='מזל טוב רחל!';st.wAge='20';st.wSub='חידון יום ההולדת · חנוכה שמח'}if(st.voice===undefined)st.voice=true;if(!st.rev||typeof st.rev!=='object')st.rev={};
 let T=L[st.lang]||L.he;
 st.teams.forEach((t,i)=>{if(t.name===(st.lang==='he'?'Équipe ':'קבוצה ')+(i+1))t.name=L[st.lang].team+' '+(i+1)});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -422,7 +422,7 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <h3>🎬 שני הסימונים בסרטון</h3>
 <p>לכל סרטון אפשר להגדיר <b>אחד, שניים או אף אחד</b> מהסימונים האלה. הם לא חובה.</p>
 <ul>
-<li><b>⏹ עצירת הסרטון</b> – <i>כדי לא לגלות את התשובה.</i><br>הסרטון נעצר לבד בנקודה הזו בצפייה הראשונה, והשאלה מופיעה. אחרי חשיפת התשובה, הכפתור <b>▶ לראות את ההמשך</b> מראה את סוף הסרטון.<br><span class="ex">דוגמה: אפרת הולכת לבד – עוצרים ב־0:13, רגע לפני שמישהו נותן לה יד.</span></li>
+<li><b>⏹ עצירת הסרטון</b> – <i>כדי לא לגלות את התשובה.</i><br>הסרטון נעצר לבד בנקודה הזו בצפייה הראשונה, והשאלה מופיעה. אחרי חשיפת התשובה, הכפתור <b>▶ לראות את ההמשך</b> מראה את סוף הסרטון.<br><span class="ex">דוגמה: רחל הולכת לבד – עוצרים ב־0:13, רגע לפני שמישהו נותן לה יד.</span></li>
 <li><b>📍 רגע מפתח</b> – <i>כדי לראות שוב את הרגע החשוב לשאלה.</i><br>בזמן ההצבעה מופיע הכפתור <b>⏪ צפייה חוזרת ברגע (5 שנ׳ לפני)</b>: הסרטון מתחיל 5 שניות לפני הרגע הזה, כדי שהקבוצות יוכלו להסתכל שוב לפני שהן עונות.<br><span class="ex">דוגמה: כמה בלונים התפוצצו? מסמנים את רגע הפיצוץ.</span></li>
 </ul>
 <p><b>איך מסמנים:</b> בלשונית „הכנה” לוחצים על <b>📍 הגדרת רגע המפתח</b> ליד הסרטון, מפעילים, עוצרים (pause) בדיוק במקום הרצוי ולוחצים <b>📍 סימון הרגע הזה</b> או <b>⏹ לעצור את הסרטון כאן</b>. אפשר גם להקליד את הזמן ידנית (למשל 1:52). הכפתור <b>⏪ בדיקה</b> מאפשר לבדוק.</p>
@@ -448,7 +448,7 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <h3>🎬 Les deux repères du film</h3>
 <p>Pour chaque film, vous pouvez régler <b>un, deux ou aucun</b> de ces repères. Ils sont facultatifs.</p>
 <ul>
-<li><b>⏹ Arrêt du film</b> – <i>pour ne pas dévoiler la réponse.</i><br>Au premier visionnage, le film s’arrête tout seul à ce moment et la question arrive. Après la révélation, le bouton <b>▶ Voir la suite</b> montre la fin du film.<br><span class="ex">Exemple : Efrat marche seule – arrêt à 0:13, juste avant qu’on lui donne la main.</span></li>
+<li><b>⏹ Arrêt du film</b> – <i>pour ne pas dévoiler la réponse.</i><br>Au premier visionnage, le film s’arrête tout seul à ce moment et la question arrive. Après la révélation, le bouton <b>▶ Voir la suite</b> montre la fin du film.<br><span class="ex">Exemple : Rachel marche seule – arrêt à 0:13, juste avant qu’on lui donne la main.</span></li>
 <li><b>📍 Moment clé</b> – <i>pour revoir le passage important de la question.</i><br>Pendant le vote, le bouton <b>⏪ Revoir le moment (5 s avant)</b> relance le film 5 secondes avant ce moment, pour que les équipes regardent encore une fois avant de répondre.<br><span class="ex">Exemple : combien de ballons ont éclaté ? On marque le moment de l’explosion.</span></li>
 </ul>
 <p><b>Comment les marquer :</b> dans « Préparer », cliquez sur <b>📍 Régler le moment clé</b> à côté du film, lancez-le, mettez sur pause exactement au bon endroit, puis cliquez sur <b>📍 Marquer ce moment</b> ou <b>⏹ Arrêter le film ici</b>. Vous pouvez aussi taper l’heure à la main (ex. 1:52). Le bouton <b>⏪ Tester</b> permet de vérifier.</p>
