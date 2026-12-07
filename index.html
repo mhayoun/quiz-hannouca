@@ -171,7 +171,11 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 @keyframes growShrink{0%{opacity:0;transform:scale(.15)}16%{opacity:1;transform:scale(1.06)}22%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.15)}}
 @media(max-width:900px){.welcome .side{display:none}}
 .fsub{text-align:center;font-size:clamp(22px,2.6vw,34px);font-weight:700;color:var(--soft);margin:0}
-.modal#hp{z-index:7}
+.modal#hp{z-index:9}
+.opt-box{border:2px dashed var(--line);border-radius:14px;padding:8px 12px 12px;margin:4px 0 0;min-width:0}
+.opt-box legend{padding:0 8px;font-weight:800;color:var(--soft);font-size:15px;display:flex;align-items:center;gap:6px}
+.hq{min-height:32px;min-width:32px;padding:0;border-radius:99px;background:var(--bg);border:2px solid var(--line);font-size:15px;color:var(--ink)}
+.optag{font-size:13px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 #mgForm .f{color:var(--soft)}#mgForm textarea{resize:vertical;min-height:110px}
 .box.help{max-width:760px;max-height:88vh;display:flex;flex-direction:column;text-align:start;padding:20px 22px}
 .hhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhead h2{margin:0;font-size:26px}
@@ -237,7 +241,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <button class="tab" id="openW" data-t="openW"></button>
   <div class="vol"><button class="ctl" id="mute" aria-label="Volume">🔊</button><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"></div>
   <button class="ctl" id="newGame" data-t="newGame"></button>
-  <button class="ctl" id="msgBtn" aria-label="✉️" style="min-width:48px;padding:0;font-size:22px">✉️</button>
+  <button class="ctl" id="msgBtn" aria-label="✉️" data-tt="mgT" style="min-width:48px;padding:0;font-size:22px">✉️</button>
   <button class="ctl" id="help" aria-label="?" style="min-width:48px;padding:0;font-size:22px">❓</button>
   <button class="ctl" id="fs" data-t="fs"></button>
 </nav>
@@ -272,6 +276,13 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
       <button class="del" id="phClr" data-t="phClr"></button>
     </div>
     <p class="note" data-t="phNote"></p>
+  </div>
+  <div class="card">
+    <h2 data-t="bankH"></h2>
+    <div class="row">
+      <label class="f"><span data-t="bankL"></span><select id="bankLv"><option value="" data-t="lv_none"></option><option value="easy" data-t="lv_easy"></option><option value="mid" data-t="lv_mid"></option><option value="hard" data-t="lv_hard"></option></select></label>
+    </div>
+    <p class="note" data-t="bankInfo"></p>
   </div>
   <div class="card">
     <h2 data-t="questions"></h2>
@@ -327,7 +338,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 <div class="modal" id="io"><div class="box wide"><p id="ioTitle"></p><p class="note" id="ioHint" style="margin:0 0 10px"></p>
   <textarea id="ioText" dir="ltr" spellcheck="false"></textarea><p class="msg" id="ioMsg"></p>
   <div><button class="ctl" id="ioClose" data-t="close"></button><button class="main" id="ioCopy" data-t="copy"></button><button class="main" id="ioGo" data-t="restore"></button></div></div></div>
-<div class="modal" id="pv"><div class="box wide"><p id="pvTitle"></p>
+<div class="modal" id="pv"><div class="box wide"><div class="hhead"><p id="pvTitle" style="margin:0"></p><button type="button" class="ctl hq2" data-help="markers" aria-label="?" style="min-width:48px;padding:0">❓</button></div>
   <video id="pvVid" controls playsinline preload="metadata" style="width:100%;max-height:55vh;border-radius:12px;background:#000;display:block;margin-bottom:12px"></video>
   <p class="msg ok" id="pvInfo"></p>
   <div><button class="main" id="pvMark" data-t="markBtn"></button><button class="main" id="pvStop" data-t="stopBtn"></button><button class="ctl" id="pvTest" data-t="pvTest"></button><button class="ctl" id="pvClear" data-t="pvClear"></button><button class="ctl" id="pvClose" data-t="close"></button></div></div></div>
@@ -360,7 +371,7 @@ good:'Bonne réponse :',filmBtn:'🎬 Film / photo',againImg:'↺ Revoir la phot
 sum:(n,o,f)=>`${n} questions · ${o} complètes · ${f} films choisis`,toVote:'Passer au vote →',
 noFilmStage:'Pas de film pour cette question.<br>Ajoutez-en un dans « Préparer », ou passez directement au vote.',
 again:'↺ Revoir le film',next:'Question suivante →',toFinal:'Voir le classement final 🏆',reveal:'Révéler la bonne réponse',cards:'Cartons !',
-lab:['A','B'],mgT:'✉️ Envoyer un message',mgNote:'Votre message sera envoyé par mail aux organisateurs.',mgName:'Votre nom',mgMail:'Votre mail (facultatif, pour recevoir une réponse)',mgText:'Message',mgSend:'Envoyer',mgEmpty:'Écrivez un message avant d’envoyer.',mgSending:'Envoi…',mgOk:'Merci ! Le message a été envoyé.',mgFail:'L’envoi n’a pas marché. Vérifiez la connexion Internet et réessayez.',mgNoKey:'L’envoi n’est pas encore configuré.',labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
+lab:['A','B'],bankH:'🕎 Questions prêtes pour Hanouka',bankL:'Niveau',lv_none:'— Aucun (mes propres questions) —',lv_easy:'Facile',lv_mid:'Moyen',lv_hard:'Avancé',bankInfo:'8 questions par niveau, avec une illustration (sans personnages). Choisir un niveau remplace les questions actuelles ; vous pouvez ensuite les modifier.',bankAsk:l=>`Remplacer les questions par les 8 questions du niveau « ${l} » ?`,bankYes:'Oui, charger',bankNote:'Les questions actuelles et leurs films seront remplacés. Les équipes et les photos de l’écran d’ouverture sont gardées. ↷ Annuler permet de revenir en arrière.',optional:'Optionnel',builtinPic:'image prête (illustration)',mgT:'✉️ Envoyer un mail à l’auteur du site',mgNote:'Votre message sera envoyé par mail à l’auteur de ce site.',mgName:'Votre nom',mgMail:'Votre mail (facultatif, pour recevoir une réponse)',mgText:'Message',mgSend:'Envoyer',mgEmpty:'Écrivez un message avant d’envoyer.',mgSending:'Envoi…',mgOk:'Merci ! Le message a été envoyé.',mgFail:'L’envoi n’a pas marché. Vérifiez la connexion Internet et réessayez.',mgNoKey:'L’envoi n’est pas encore configuré.',labS:'Lettres des réponses',nAns:'Nombre de réponses',finAll:'Tout afficher',phBtn:'📷 Choisir les photos (ordinateur)',phClr:'Retirer les photos',phAsk:'Retirer toutes les photos de l’écran d’ouverture ?',phCount:(n,c)=>`${n} photos chargées · ${c} sur les côtés`,phNote:'Les photos restent sur cet ordinateur (dans le navigateur), elles ne sont jamais mises en ligne. Nommez-les avec l’année (ex. 2007_01.jpg) ; ajoutez « _cote » pour celles des colonnes.',readAns:'🔊 Lire la bonne réponse',rightIs:'La bonne réponse est',nTeams:'Nombre d’équipes',askTeams:k=>`Retirer les ${k} dernières équipes et leurs réponses ?`,trial:'Question d’essai',trialBtn:'🕯️ Question d’essai',endTrial:'C’est parti pour la question 1 →',goodS:'Bonne réponse',trialNote:'Pour apprendre le jeu aux équipes : l’annonce allume seulement le shamash, les points ne comptent pas. Bouton aussi sur l’écran d’ouverture.',chose:n=>'Réponse '+['A','B'][n-1],noAns:'Pas de réponse',okM:'Juste !',koM:'Faux',rank:r=>r===1?'1er':r+'e',score:s=>s+' pt'+(s>1?'s':''),
 askReset:'Recommencer une nouvelle partie ?',resetNote:'Seuls les scores sont remis à zéro et le jeu revient à la question 1. Les questions, les réponses, les films et les photos sont gardés.',yesReset:'Oui, recommencer',askDel:i=>`Supprimer la question ${i} ?`,del:'Supprimer',
 askReplay:'Remettre les scores à zéro et rejouer depuis la question 1 ?',nq:'Nombre de questions',askCut:k=>`Supprimer les ${k} dernières questions ?`,stopL:'Arrêter le film à (min:s)',stopBtn:'⏹ Arrêter le film ici',stopped:t=>'arrêt à '+t,seeRest:'▶ Voir la suite du film',welcome:'Écran d’accueil',wT:'Titre',wA:'Grand chiffre',wS:'Sous-titre',wPrev:'👀 Voir l’accueil',start:'C’est parti ! →',openW:'🕎 Accueil',music:'Musique de suspense avant la question',testMusic:'🎵 Écouter',voice:'Lire la question à voix haute',testVoice:'🔊 Tester la voix',voiceOk:n=>'Voix trouvée : '+n,voiceNo:"Aucune voix française n'est installée sur cet ordinateur.",audBtn:'🎤 Enregistrement',noAud:'Pas d’enregistrement',bulkA:'🎤 Choisir tous les enregistrements d’un coup',sample:'Question numéro un. Êtes-vous prêts ?',reread:'🔊 Relire la question',getReady:'Préparez vos cartons…',num:'numéro',pvBtn:'📍 Régler le moment clé',pvTitle:i=>`Question ${i} : mettez le film sur pause au bon moment, puis cliquez sur « Marquer ».`,pvTest:'⏪ Tester (5 s avant)',pvClear:'Effacer le moment',noMark:'Pas encore de moment clé.',playVid:'▶ Lancer le film',mark:'Moment clé (min:s)',markPh:'ex. 1:52',markBtn:'📍 Marquer ce moment',marked:t=>'Moment clé : '+t,replayMark:'⏪ Revoir le moment (5 s avant)',backQ:'Retour à la question →',backup:'Sauvegarde',save:'💾 Sauvegarder les questions',restore:'📥 Restaurer',bkNote:"La sauvegarde contient les questions, les réponses, les équipes et les réglages. Les films ne sont pas inclus : gardez-les dans un dossier.",copy:'Copier',close:'Fermer',bkTitle:'Texte de sauvegarde',bkHint:'Copiez ce texte et gardez-le dans un mail ou un document.',copied:'Copié ! Collez-le dans un mail ou un document.',copyFail:'Sélectionnez le texte et copiez-le (Ctrl+C).',rsTitle:'Restaurer une sauvegarde',rsHint:'Collez le texte de sauvegarde ci-dessous, puis cliquez sur Restaurer. Les questions actuelles seront remplacées.',bad:"Ce texte n'est pas une sauvegarde valide.",restored:n=>`${n} questions restaurées.`,other:'עברית'},
 he:{title:'החידון הגדול',setup:'הכנה',play:'משחק',fs:'⛶ מסך מלא',teams:'הקבוצות',team:'קבוצה',pts:'נקודות לתשובה נכונה',timer:'זמן הצבעה',noTimer:'ללא שעון',sec:'שנ׳',min:'דק׳',
@@ -372,7 +383,7 @@ good:'התשובה הנכונה:',filmBtn:'🎬 סרטון / תמונה',againIm
 sum:(n,o,f)=>`${n} שאלות · ${o} מלאות · ${f} סרטונים נבחרו`,toVote:'מעבר להצבעה ←',
 noFilmStage:'אין סרטון לשאלה הזו.<br>אפשר להוסיף סרטון ב„הכנה", או לעבור ישר להצבעה.',
 again:'↺ צפייה חוזרת בסרטון',next:'השאלה הבאה ←',toFinal:'🏆 לדירוג הסופי',reveal:'חשיפת התשובה הנכונה',cards:'שלטים למעלה!',
-lab:['א','ב'],mgT:'✉️ שליחת הודעה',mgNote:'ההודעה תישלח במייל למארגנים.',mgName:'השם שלך',mgMail:'המייל שלך (לא חובה, כדי לקבל תשובה)',mgText:'הודעה',mgSend:'שליחה',mgEmpty:'כתבו הודעה לפני השליחה.',mgSending:'שולח…',mgOk:'תודה! ההודעה נשלחה.',mgFail:'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.',mgNoKey:'השליחה עדיין לא הוגדרה.',labS:'סימון התשובות',nAns:'מספר תשובות',finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
+lab:['א','ב'],bankH:'🕎 שאלות מוכנות לחנוכה',bankL:'רמה',lv_none:'— ללא (השאלות שלי) —',lv_easy:'קל',lv_mid:'בינוני',lv_hard:'מתקדם',bankInfo:'8 שאלות לכל רמה, עם איור (בלי דמויות). בחירת רמה מחליפה את השאלות הנוכחיות; אחר כך אפשר לערוך אותן.',bankAsk:l=>`להחליף את השאלות ב־8 השאלות של רמת „${l}”?`,bankYes:'כן, לטעון',bankNote:'השאלות הנוכחיות והסרטונים שלהן יוחלפו. הקבוצות ותמונות מסך הפתיחה נשמרות. ↷ ביטול מחזיר אחורה.',optional:'אופציונלי',builtinPic:'תמונה מוכנה (איור)',mgT:'✉️ שליחת מייל ליוצר האתר',mgNote:'ההודעה תישלח במייל ליוצר האתר.',mgName:'השם שלך',mgMail:'המייל שלך (לא חובה, כדי לקבל תשובה)',mgText:'הודעה',mgSend:'שליחה',mgEmpty:'כתבו הודעה לפני השליחה.',mgSending:'שולח…',mgOk:'תודה! ההודעה נשלחה.',mgFail:'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.',mgNoKey:'השליחה עדיין לא הוגדרה.',labS:'סימון התשובות',nAns:'מספר תשובות',finAll:'להציג הכול',phBtn:'📷 בחירת תמונות מהמחשב',phClr:'הסרת התמונות',phAsk:'להסיר את כל התמונות ממסך הפתיחה?',phCount:(n,c)=>`${n} תמונות נטענו · ${c} בצדדים`,phNote:'התמונות נשארות במחשב הזה (בדפדפן) ולא עולות לאינטרנט. שם הקובץ מתחיל בשנה (למשל 2007_01.jpg); הוסיפו ‎_cote לתמונות של הצדדים.',readAns:'🔊 הקראת התשובה הנכונה',rightIs:'התשובה הנכונה היא',nTeams:'מספר קבוצות',askTeams:k=>`להסיר את ${k} הקבוצות האחרונות ואת התשובות שלהן?`,trial:'שאלת ניסיון',trialBtn:'🕯️ שאלת ניסיון',endTrial:'מתחילים! לשאלה 1 ←',trialH:'שאלת ניסיון (לא נספרת)',goodS:'תשובה נכונה',trialNote:'כדי ללמד את הקבוצות איך משחקים: בפתיחה נדלק רק השמש, והנקודות לא נספרות. הכפתור נמצא גם במסך הפתיחה.',chose:n=>'תשובה '+['א','ב'][n-1],noAns:'לא ענו',okM:'נכון!',koM:'לא נכון',rank:r=>'מקום '+r,score:s=>s+' נק׳',
 askReset:'להתחיל משחק חדש?',resetNote:'רק הניקוד מתאפס והמשחק חוזר לשאלה 1. השאלות, התשובות, הסרטונים והתמונות נשמרים.',yesReset:'כן, להתחיל מחדש',askDel:i=>`למחוק את שאלה ${i}?`,del:'מחיקה',
 askReplay:'לאפס את הניקוד ולשחק שוב משאלה 1?',nq:'מספר שאלות',askCut:k=>`למחוק את ${k} השאלות האחרונות?`,stopL:'עצירת הסרטון ב־(דק:שנ)',stopBtn:'⏹ לעצור את הסרטון כאן',stopped:t=>'עצירה ב־'+t,seeRest:'▶ לראות את ההמשך',welcome:'מסך פתיחה',wT:'כותרת',wA:'מספר גדול',wS:'שורה מתחת',wPrev:'👀 תצוגת מסך הפתיחה',start:'מתחילים! ←',openW:'🕎 מסך פתיחה',music:'מוזיקת מתח לפני השאלה',testMusic:'🎵 האזנה',voice:'הקראת השאלה בקול',testVoice:'🔊 בדיקת הקול',voiceOk:n=>'נמצא קול: '+n,voiceNo:'לא מותקן במחשב הזה קול בעברית.',audBtn:'🎤 הקלטת השאלה',noAud:'אין הקלטה',bulkA:'🎤 בחירת כל ההקלטות בבת אחת',sample:'שאלה מספר אחת. אתם מוכנים?',reread:'🔊 הקראה חוזרת',getReady:'הכינו את השלטים…',num:'מספר',pvBtn:'📍 הגדרת רגע המפתח',pvTitle:i=>`שאלה ${i}: עצרו את הסרטון ברגע הנכון ולחצו על „סימון”.`,pvTest:'⏪ בדיקה (5 שנ׳ לפני)',pvClear:'מחיקת הרגע',noMark:'עדיין לא סומן רגע מפתח.',playVid:'▶ הפעלת הסרטון',mark:'רגע מפתח (דק:שנ)',markPh:'לדוגמה 1:52',markBtn:'📍 סימון הרגע הזה',marked:t=>'רגע מפתח: '+t,replayMark:'⏪ צפייה חוזרת ברגע (5 שנ׳ לפני)',backQ:'חזרה לשאלה ←',backup:'גיבוי',save:'💾 גיבוי השאלות',restore:'📥 שחזור',bkNote:'הגיבוי כולל את השאלות, התשובות, הקבוצות וההגדרות. הסרטונים לא נכללים: שמרו אותם בתיקייה.',copy:'העתקה',close:'סגירה',bkTitle:'טקסט הגיבוי',bkHint:'העתיקו את הטקסט ושמרו אותו במייל או במסמך.',copied:'הועתק! הדביקו במייל או במסמך.',copyFail:'סמנו את הטקסט והעתיקו (Ctrl+C).',rsTitle:'שחזור גיבוי',rsHint:'הדביקו למטה את טקסט הגיבוי ולחצו על שחזור. השאלות הנוכחיות יוחלפו.',bad:'הטקסט הזה אינו גיבוי תקין.',restored:n=>`${n} שאלות שוחזרו.`,other:'Français'}};
 const COLORS=['#ff6b4a','#ffc93c','#4cc3ff','#8fdc4e','#ff7fc3','#b18cff','#3fd0c9','#ff9f43','#c7d36b','#f78fb3'];
@@ -400,6 +411,7 @@ function applyLang(){T=L[st.lang];
   document.title=T.title;
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);
   $('lang').textContent=T.other;
+  $('msgBtn').title=T.mgT;$('help').title='?';
   $('timer').innerHTML=TIMES.map(v=>`<option value="${v}">${!v?T.noTimer:v<60?v+' '+T.sec:Math.floor(v/60)+':'+String(v%60).padStart(2,'0')+' '+T.min}</option>`).join('');
   $('timer').value=String(st.timer);
 }
@@ -431,7 +443,7 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <li><b>שאלה 0</b>: שאלת ניסיון ללימוד המשחק – לא נספרת.</li>
 <li><b>לכל שאלה</b>: טקסט, תשובה א ו־ב, התשובה הנכונה, <b>🎬 סרטון או תמונה</b>, ושני סימונים אפשריים בסרטון (הסבר מפורט בהמשך).</li>
 <li><b>💾 גיבוי</b> שומר את השאלות כטקסט; <b>📥 שחזור</b> מחזיר אותן בכל מחשב. הסרטונים והתמונות נשארים במחשב ולא בגיבוי.</li></ol>
-<h3>🎬 שני הסימונים בסרטון</h3>
+<h3 data-sec="markers">🎬 שני הסימונים בסרטון (אופציונלי)</h3>
 <p>לכל סרטון אפשר להגדיר <b>אחד, שניים או אף אחד</b> מהסימונים האלה. הם לא חובה.</p>
 <ul>
 <li><b>⏹ עצירת הסרטון</b> – <i>כדי לא לגלות את התשובה.</i><br>הסרטון נעצר לבד בנקודה הזו בצפייה הראשונה, והשאלה מופיעה. אחרי חשיפת התשובה, הכפתור <b>▶ לראות את ההמשך</b> מראה את סוף הסרטון.<br><span class="ex">דוגמה: רחל הולכת לבד – עוצרים ב־0:13, רגע לפני שמישהו נותן לה יד.</span></li>
@@ -457,7 +469,7 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <li><b>Question 0</b> : question d’essai pour apprendre le jeu, elle ne compte pas.</li>
 <li><b>Chaque question</b> : texte, réponses א et ב, bonne réponse, <b>🎬 film ou photo</b>, et deux repères possibles dans le film (expliqués en détail plus bas).</li>
 <li><b>💾 Sauvegarde</b> copie les questions en texte ; <b>📥 Restaurer</b> les remet sur n’importe quel ordinateur. Films et photos restent sur l’ordinateur, pas dans la sauvegarde.</li></ol>
-<h3>🎬 Les deux repères du film</h3>
+<h3 data-sec="markers">🎬 Les deux repères du film (optionnels)</h3>
 <p>Pour chaque film, vous pouvez régler <b>un, deux ou aucun</b> de ces repères. Ils sont facultatifs.</p>
 <ul>
 <li><b>⏹ Arrêt du film</b> – <i>pour ne pas dévoiler la réponse.</i><br>Au premier visionnage, le film s’arrête tout seul à ce moment et la question arrive. Après la révélation, le bouton <b>▶ Voir la suite</b> montre la fin du film.<br><span class="ex">Exemple : Rachel marche seule – arrêt à 0:13, juste avant qu’on lui donne la main.</span></li>
@@ -478,7 +490,9 @@ const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק<
 <h3>💡 Conseils</h3><ul><li>Tout préparer <b>sur le même ordinateur et le même navigateur</b> que le jeu.</li><li>Faire une partie d’essai avant la fête.</li></ul>`}};
 function openHelp(l){const h=HELP[l];$('hpT').textContent=h.t;const b=$('hpBody');b.innerHTML=h.b;b.dir=l==='he'?'rtl':'ltr';b.scrollTop=0;
   $('hpHe').classList.toggle('on',l==='he');$('hpFr').classList.toggle('on',l==='fr');$('hp').classList.add('show')}
-$('help').onclick=()=>openHelp(st.lang);$('hpHe').onclick=()=>openHelp('he');$('hpFr').onclick=()=>openHelp('fr');
+$('help').onclick=()=>openHelp(st.lang);
+function openHelpAt(id){openHelp(st.lang);const h=$('hpBody').querySelector('[data-sec="'+id+'"]');if(h)$('hpBody').scrollTop=h.offsetTop-$('hpBody').offsetTop-4}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b){e.preventDefault();openHelpAt(b.dataset.help)}});$('hpHe').onclick=()=>openHelp('he');$('hpFr').onclick=()=>openHelp('fr');
 $('hpX').onclick=()=>$('hp').classList.remove('show');$('hp').addEventListener('click',e=>{if(e.target.id==='hp')$('hp').classList.remove('show')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hp').classList.remove('show')});
 /* fenêtre « envoyer un message » : le message part par mail via Web3Forms */
@@ -499,6 +513,70 @@ $('mgForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('mg
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.success){show(T.mgOk,1);$('mgText').value=''}else show(T.mgFail,0)}
   catch(x){show(T.mgFail,0)}finally{b.disabled=false}});
+/* illustrations originales (sans personnages) pour les questions prêtes */
+const PICS=(()=>{
+const G='#f5c542',B1='#0b1f45',B2='#1a4a9c',W='#f3f7ff';
+const wrap=(inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${B2}"/><stop offset="1" stop-color="${B1}"/></radialGradient><radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8c1a"/></radialGradient><linearGradient id="gold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d49a1f"/></linearGradient></defs><rect width="800" height="500" fill="url(#bg)"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*89)%240}" r="${1+i%3}" fill="${W}" opacity=".5"/>`).join('')}${inner}</svg>`;
+const flame=(x,y,s=1)=>`<ellipse cx="${x}" cy="${y}" rx="${9*s}" ry="${16*s}" fill="url(#fl)"/><ellipse cx="${x}" cy="${y}" rx="${26*s}" ry="${30*s}" fill="#ffd25a" opacity=".18"/>`;
+const menorah=(n,cx=400,top=150)=>{let h='';const xs=Array.from({length:9},(_,i)=>cx-240+i*60);
+  xs.forEach((x,i)=>{if(i===4)return;const dy=Math.abs(i-4)*26;h+=`<path d="M${x} ${top+110} Q${x} ${top+110+dy} ${cx} ${top+110+dy}" fill="none" stroke="url(#gold)" stroke-width="9"/>`});
+  h+=`<rect x="${cx-7}" y="${top+60}" width="14" height="190" fill="url(#gold)"/><path d="M${cx-90} ${top+280}H${cx+90}L${cx+60} ${top+248}H${cx-60}Z" fill="url(#gold)"/>`;
+  const lit=[];for(let i=8;i>=0&&lit.length<n;i--)if(i!==4)lit.push(i);
+  xs.forEach((x,i)=>{const sh=i===4,t=sh?top+20:top+50,c=sh?top+70:top+100;h+=`<rect x="${x-14}" y="${c}" width="28" height="11" rx="4" fill="url(#gold)"/><rect x="${x-7}" y="${t}" width="14" height="${c-t}" rx="3" fill="${sh?W:i%2?'#7fb0ff':'#dfe8ff'}"/>`;if(sh||lit.includes(i))h+=flame(x,t-16)});return h};
+const jug=(cx=400,cy=300,txt='')=>`<path d="M${cx-70} ${cy-90}q-40 60 0 170h140q40-110 0-170z" fill="#c98a3a" stroke="#6b3f12" stroke-width="6"/><rect x="${cx-34}" y="${cy-130}" width="68" height="44" rx="8" fill="#a86b25" stroke="#6b3f12" stroke-width="6"/><path d="M${cx+70} ${cy-60}q60 10 30 80" fill="none" stroke="#6b3f12" stroke-width="12"/><path d="M${cx-40} ${cy+10}h80" stroke="${G}" stroke-width="6"/><ellipse cx="${cx}" cy="${cy-135}" rx="30" ry="8" fill="#ffe066" opacity=".8"/>${txt?`<text x="${cx}" y="${cy+60}" text-anchor="middle" font-size="44" font-weight="800" fill="${W}" font-family="Rubik,Arial">${txt}</text>`:''}`;
+const sufg=(cx=400,cy=300)=>`<ellipse cx="${cx}" cy="${cy+70}" rx="200" ry="26" fill="#000" opacity=".25"/><ellipse cx="${cx}" cy="${cy}" rx="190" ry="110" fill="#d9893a"/><ellipse cx="${cx}" cy="${cy-30}" rx="175" ry="78" fill="#e9a453"/><ellipse cx="${cx}" cy="${cy-62}" rx="70" ry="30" fill="#c0122d"/><ellipse cx="${cx}" cy="${cy-70}" rx="40" ry="14" fill="#ff4d6a"/>${Array.from({length:26},(_,i)=>`<circle cx="${cx-150+((i*61)%300)}" cy="${cy-70+((i*37)%60)}" r="5" fill="#fff" opacity=".9"/>`).join('')}`;
+const dreidel=(cx=400,cy=270,L='נ')=>`<g transform="rotate(-12 ${cx} ${cy})"><rect x="${cx-16}" y="${cy-200}" width="32" height="70" rx="12" fill="#dfe8ff"/><path d="M${cx-110} ${cy-135}H${cx+110}V${cy+40}L${cx} ${cy+170}L${cx-110} ${cy+40}Z" fill="#2f6fe0" stroke="url(#gold)" stroke-width="8"/><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="140" font-weight="800" fill="${G}" font-family="Rubik,Arial">${L}</text></g>`;
+const cal=(top,big)=>`<rect x="240" y="110" width="320" height="300" rx="22" fill="${W}"/><rect x="240" y="110" width="320" height="86" rx="22" fill="#c0122d"/><rect x="240" y="170" width="320" height="26" fill="#c0122d"/><text x="400" y="172" text-anchor="middle" font-size="52" font-weight="800" fill="#fff" font-family="Rubik,Arial">${top}</text><text x="400" y="345" text-anchor="middle" font-size="${big.length>3?96:130}" font-weight="800" fill="${B1}" font-family="Rubik,Arial">${big}</text>${[300,500].map(x=>`<rect x="${x-8}" y="92" width="16" height="44" rx="8" fill="#6b7a99"/>`).join('')}`;
+const shield=()=>`<path d="M400 100l150 50v110c0 100-80 150-150 180c-70-30-150-80-150-180V150z" fill="#2f6fe0" stroke="url(#gold)" stroke-width="12"/><path d="M400 168L448 250H352ZM400 278L352 196H448Z" fill="none" stroke="${G}" stroke-width="9" stroke-linejoin="round"/><path d="M230 420L570 100" stroke="#c9d4e8" stroke-width="16" stroke-linecap="round"/><rect x="540" y="80" width="70" height="20" rx="6" transform="rotate(-43 575 90)" fill="url(#gold)"/>`;
+const hammer=()=>`<rect x="385" y="200" width="30" height="240" rx="10" fill="#8a5a2b"/><rect x="270" y="120" width="260" height="100" rx="18" fill="#9aa7bd" stroke="#e6ecf7" stroke-width="6"/><rect x="270" y="120" width="260" height="30" rx="12" fill="#c9d4e8"/>`;
+const columns=()=>[230,400,570].map(x=>`<rect x="${x-40}" y="160" width="80" height="250" fill="#e6ecf7"/>${[0,1,2,3].map(k=>`<rect x="${x-30+k*20}" y="170" width="6" height="230" fill="#b9c6dc"/>`).join('')}<rect x="${x-56}" y="140" width="112" height="24" fill="#d5deec"/><rect x="${x-56}" y="406" width="112" height="24" fill="#d5deec"/>`).join('')+`<path d="M150 140L400 70L650 140Z" fill="#d5deec"/>`;
+const book=(t)=>`<path d="M400 140q-110-40-210-10v270q100-30 210 10z" fill="${W}"/><path d="M400 140q110-40 210-10v270q-100-30-210 10z" fill="#e6ecf7"/><path d="M400 140v270" stroke="#9aa7bd" stroke-width="4"/>${[0,1,2,3,4].map(k=>`<path d="M220 ${190+k*36}q80-16 160 4M420 ${194+k*36}q80-20 160-4" stroke="#9aa7bd" stroke-width="5" fill="none"/>`).join('')}<text x="400" y="470" text-anchor="middle" font-size="44" font-weight="800" fill="${G}" font-family="Rubik,Arial">${t}</text>`;
+const door=()=>`<rect x="420" y="90" width="230" height="350" rx="10" fill="#7a4a22" stroke="#4a2a10" stroke-width="8"/><circle cx="450" cy="270" r="9" fill="${G}"/><rect x="660" y="200" width="16" height="70" rx="5" fill="#c9d4e8" transform="rotate(-20 668 235)"/><g transform="translate(-70,40) scale(.55)">${menorah(3,400,150)}</g>`;
+const olive=()=>`<path d="M200 380Q400 220 620 120" stroke="#5b7a2a" stroke-width="12" fill="none"/>${Array.from({length:9},(_,i)=>{const x=240+i*44,y=360-i*28;return `<ellipse cx="${x}" cy="${y-24}" rx="30" ry="11" fill="#7fae3e" transform="rotate(-35 ${x} ${y-24})"/><ellipse cx="${x+10}" cy="${y+20}" rx="30" ry="11" fill="#6c9a33" transform="rotate(25 ${x+10} ${y+20})"/>`+(i%2?`<ellipse cx="${x+18}" cy="${y-2}" rx="13" ry="17" fill="#2d3a1a"/>`:'')}).join('')}`;
+const crown=()=>`<path d="M230 360L250 170L330 260L400 140L470 260L550 170L570 360Z" fill="url(#gold)" stroke="#a8761a" stroke-width="8"/><rect x="230" y="350" width="340" height="50" rx="10" fill="url(#gold)" stroke="#a8761a" stroke-width="8"/>${[300,400,500].map(x=>`<circle cx="${x}" cy="375" r="13" fill="#c0122d"/>`).join('')}`;
+const hills=()=>`<path d="M0 420Q150 250 320 380T640 330T800 360V500H0Z" fill="#2c6b3f"/><path d="M0 460Q200 340 420 440T800 420V500H0Z" fill="#3f8a52"/>${[[250,360],[300,350],[350,362]].map(([x,y])=>`<rect x="${x-22}" y="${y-40}" width="44" height="40" fill="#e9dcc0"/><path d="M${x-28} ${y-40}L${x} ${y-64}L${x+28} ${y-40}Z" fill="#b5651d"/>`).join('')}<circle cx="640" cy="130" r="50" fill="#ffe8a3"/>`;
+const letters=()=>['נ','ג','ה','פ'].map((l,j)=>{const i=3-j;return `<rect x="${130+i*145}" y="170" width="120" height="150" rx="18" fill="#2f6fe0" stroke="url(#gold)" stroke-width="7"/><text x="${190+i*145}" y="285" text-anchor="middle" font-size="100" font-weight="800" fill="${G}" font-family="Rubik,Arial">${l}</text>`}).join('');
+const one=()=>menorah(0)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial">?</text>`;
+const lib={menorah8:()=>menorah(8),shamash:()=>menorah(0),sufg:()=>sufg(),dreidel:()=>dreidel(),letters:()=>letters(),days:()=>cal('חנוכה','8 ?'),jug:()=>jug(),kislev:()=>cal('חודש','?'),date:()=>cal('כסלו','?'),shield:()=>shield(),hammer:()=>hammer(),columns:()=>columns(),jug8:()=>jug(400,300,'8 ?'),siddur:()=>book('על הניסים'),hallel:()=>book('הלל'),door:()=>door(),crown:()=>crown(),hills:()=>hills(),word:()=>book('חנוכה = ?'),scroll:()=>book('?'),talmud:()=>book('גמרא'),sum:()=>menorah(8)+`<text x="400" y="480" text-anchor="middle" font-size="40" font-weight="800" fill="${G}" font-family="Rubik,Arial" direction="ltr">1+2+…+8 = ?</text>`,olive:()=>olive(),first:()=>one()};
+const cache={};
+return k=>{if(!lib[k])return '';if(!cache[k])cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wrap(lib[k]()));return cache[k]};})();
+
+/* 24 questions prêtes pour Hanouka (3 niveaux × 8). good = numéro de la bonne réponse */
+const BANK={
+easy:[
+ {q:'כמה נרות מדליקים בלילה האחרון של חנוכה (בלי השמש)?',a:['8','7','9','10'],good:1,pic:'menorah8'},
+ {q:'איך נקרא הנר שבעזרתו מדליקים את שאר הנרות?',a:['הפתילה','השמש','הכד','המנורה'],good:2,pic:'shamash'},
+ {q:'איזה מאכל מטוגן אוכלים בחנוכה?',a:['סופגניות','מצות','אוזני המן','חלה'],good:1,pic:'sufg'},
+ {q:'על איזה צעצוע כתובות האותיות נ, ג, ה, פ?',a:['קובייה','סביבון','כדור','עפיפון'],good:2,pic:'dreidel'},
+ {q:'מה פירוש האותיות נ ג ה פ?',a:['נס גדול היה פה','נר גדול הדליקו פה','נס גדול היה שם','נרות גדולים הדליקו פה'],good:1,pic:'letters'},
+ {q:'כמה ימים נמשך חג החנוכה?',a:['7','8','10','3'],good:2,pic:'days'},
+ {q:'מה היה בכד הקטן שנמצא בבית המקדש?',a:['שמן','יין','מים','דבש'],good:1,pic:'jug'},
+ {q:'באיזה חודש עברי מתחילה חנוכה?',a:['טבת','כסלו','אדר','ניסן'],good:2,pic:'kislev'}],
+mid:[
+ {q:'באיזה תאריך מתחיל חג החנוכה?',a:['כ״ה בכסלו','ט״ו בשבט','י״ד באדר','א׳ בתשרי'],good:1,pic:'date'},
+ {q:'מי פתח במרד נגד היוונים?',a:['שמשון','מתתיהו','גדעון','דוד המלך'],good:2,pic:'shield'},
+ {q:'איך נקרא בנו של מתתיהו שהוביל את המלחמה?',a:['יהודה המכבי','יהושע בן נון','שמואל','אליהו'],good:1,pic:'hammer'},
+ {q:'נגד מי נלחמו המכבים?',a:['הרומאים','היוונים','הבבלים','המצרים'],good:2,pic:'columns'},
+ {q:'כמה ימים דלק פך השמן לפי הנס?',a:['8','1','3','7'],good:1,pic:'jug8'},
+ {q:'איזו תוספת אומרים בחנוכה בתפילה ובברכת המזון?',a:['יעלה ויבוא','על הניסים','עננו','משיב הרוח'],good:2,pic:'siddur'},
+ {q:'מה אומרים בכל יום של חנוכה בתפילת שחרית?',a:['הלל שלם','סליחות','קינות','תחנון'],good:1,pic:'hallel'},
+ {q:'איפה מדליקים את החנוכייה לפי ההלכה, כשאפשר?',a:['בחדר השינה','בפתח הבית, משמאל','על הגג','במטבח'],good:2,pic:'door'}],
+hard:[
+ {q:'מי היה המלך היווני שגזר גזרות על היהודים?',a:['אנטיוכוס','אלכסנדר מוקדון','כורש','נבוכדנצר'],good:1,pic:'crown'},
+ {q:'באיזה מקום גר מתתיהו כשפתח במרד?',a:['חברון','מודיעין','צפת','יריחו'],good:2,pic:'hills'},
+ {q:'לפי אחד ההסברים, מה פירוש השם „חנוכה”?',a:['חנו בכ״ה – נחו בכ״ה בכסלו','חג של נרות','חג השמן','חג האור'],good:1,pic:'word'},
+ {q:'באיזה ספר מתוארות מלחמות החשמונאים?',a:['ספר יונה','ספר החשמונאים (המכבים)','ספר שופטים','ספר דניאל'],good:2,pic:'scroll'},
+ {q:'באיזו מסכת בגמרא מסופר נס פך השמן?',a:['מסכת שבת','מסכת ברכות','מסכת פסחים','מסכת סוכה'],good:1,pic:'talmud'},
+ {q:'כמה נרות מדליקים בסך הכול בכל ימי החנוכה (בלי השמש)?',a:['44','36','32','40'],good:2,pic:'sum'},
+ {q:'מאיזה פרי הופק השמן למנורה בבית המקדש?',a:['זית','תמר','תאנה','אגוז'],good:1,pic:'olive'},
+ {q:'לפי בית הלל, כמה נרות מדליקים בלילה הראשון?',a:['שמונה','אחד','שניים','ארבעה'],good:2,pic:'first'}]};
+
+const media=q=>vids[q.id]||(q.pic&&PICS(q.pic)?{url:PICS(q.pic),img:true,name:''}:null);
+function loadBank(lv){const B=BANK[lv];if(!B)return;
+  const go=()=>{snap();st.questions.forEach(q=>delVid(q.id));
+    st.questions=B.map(b=>({id:uid(),q:b.q,a1:b.a[0],a2:b.a[1],a3:b.a[2],a4:b.a[3],n:4,good:b.good,pic:b.pic,mark:null,stop:null}));
+    st.bank=lv;st.cur=0;st.phase='film';st.ans={};st.rev={};save();renderSetup()};
+  ask(T.bankAsk(T['lv_'+lv]),T.bankYes,go,()=>{$('bankLv').value=''},{safe:true,note:T.bankNote})}
 let onNo=null;
 function ask(text,yes,fn,no,opt){opt=opt||{};$('mtext').textContent=text;$('mnote').textContent=opt.note||'';$('mnote').style.display=opt.note?'':'none';$('myes').textContent=yes;$('myes').className=opt.safe?'gold':'no';$('mhelp').style.display=opt.note?'':'none';onYes=fn;onNo=no||null;$('modal').classList.add('show')}
 $('mhelp').onclick=()=>openHelp(st.lang);
@@ -517,6 +595,7 @@ $('fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscree
 /* préparation */
 function renderSetup(){
   $('nTeams').value=String(st.teams.length);applyN();phInfo();
+  $('bankLv').value=st.bank||'';
   $('nAns').value=String(NQ());$('labS').value=st.labStyle||'letters';$('labS').options[0].textContent=LABS.letters[st.lang==='fr'?'fr':'he'].slice(0,3).join(' · ');$('labS').options[1].textContent='1 · 2 · 3';
   $('teamNames').innerHTML=st.teams.map((t,i)=>`<label class="f">${T.team} ${i+1}<input data-team="${i}" style="--c:${COLORS[i]}" value="${esc(t.name)}"></label>`).join('');
   $('pts').value=String(st.pts);$('timer').value=String(st.timer);$('music').checked=st.music;$('wT').value=st.wTitle;$('wA').value=st.wAge;$('wS').value=st.wSub;
@@ -528,13 +607,18 @@ function renderSetup(){
       <div class="good">${T.good}
         ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<label><input type="radio" name="g${q.id}" value="${k}" data-k="good" ${q.good===k?'checked':''}>${LB(k)}</label>`).join('')}
       </div>
-      <div class="row full"><label class="f">${T.mark}<input data-mark="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.mark!=null?fmt(q.mark):''}" placeholder="${T.markPh}"></label>
-      <label class="f">${T.stopL}<input data-stop="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.stop!=null?fmt(q.stop):''}" placeholder="${T.markPh}"></label></div>
-      <div class="vid">
-        <span class="pick ctl" style="border-radius:14px;min-height:44px;padding:0 16px;font-weight:800">${T.filmBtn}<input type="file" accept="video/*,image/*" data-file="1"></span>
-        <span class="fn ${vids[q.id]?'ok':''}" dir="auto">${vids[q.id]?'✓ '+esc(vids[q.id].name):T.noFilm}</span>
-        ${vids[q.id]?`${vids[q.id].img?'':`<button class="ctl" data-pv="1">${T.pvBtn}</button>`}<button class="del" data-rmv="1">${T.rmv}</button>`:''}
-      </div>
+      <fieldset class="opt-box full">
+        <legend>${T.optional} <button type="button" class="hq" data-help="markers" aria-label="?">❓</button></legend>
+        <div class="vid">
+          <span class="pick ctl" style="border-radius:14px;min-height:44px;padding:0 16px;font-weight:800">${T.filmBtn}<input type="file" accept="video/*,image/*" data-file="1"></span>
+          <span class="fn ${vids[q.id]||q.pic?'ok':''}" dir="auto">${vids[q.id]?'✓ '+esc(vids[q.id].name):q.pic?'🖼 '+T.builtinPic:T.noFilm}</span>
+          ${!vids[q.id]&&q.pic?`<button class="del" data-rmpic="1">${T.rmv}</button>`:''}${vids[q.id]?`${vids[q.id].img?'':`<button class="ctl" data-pv="1">${T.pvBtn}</button><span class="optag">${T.optional}</span>`}<button class="del" data-rmv="1">${T.rmv}</button>`:''}
+        </div>
+        <div class="row" style="margin-top:8px">
+          <label class="f">${T.mark}<input data-mark="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.mark!=null?fmt(q.mark):''}" placeholder="${T.markPh}"></label>
+          <label class="f">${T.stopL}<input data-stop="1" dir="ltr" inputmode="numeric" style="width:140px" value="${q.stop!=null?fmt(q.stop):''}" placeholder="${T.markPh}"></label>
+        </div>
+      </fieldset>
       <div class="full" style="text-align:end">${tr?`<button class="ctl" data-trial="1">${T.trialBtn}</button>`:st.questions.length>1?`<button class="del" data-delq="1">${T.delQ}</button>`:''}</div>
     </div></div>`;
   $('qs').innerHTML=card(st.trialQ,0,true)+st.questions.map((q,i)=>card(q,i,false)).join('');
@@ -556,6 +640,7 @@ $('v-setup').addEventListener('change',e=>{const t=e.target;const q=qOf(t);
   if(t.dataset.afile&&q&&t.files[0]){putAud(q.id,t.files[0]);renderSetup()}});
 $('v-setup').addEventListener('click',e=>{const t=e.target;const q=qOf(t);if(!q)return;
   if(t.dataset.rmv){delVid(q.id);renderSetup()}
+  if(t.dataset.rmpic){q.pic=null;save();renderSetup()}
   if(t.dataset.rma){delAud(q.id);renderSetup()}
   if(t.dataset.pla){const p=new Audio(auds[q.id].url);p.volume=gv();p.play().catch(()=>{})}
   if(t.dataset.pv)openPv(q,q===st.trialQ?0:st.questions.indexOf(q)+1);
@@ -568,6 +653,7 @@ $('nTeams').onchange=e=>{const n=+e.target.value;
   const go=()=>{snap();setTeams(n);save();renderSetup()};
   if(n<st.teams.length&&Object.values(st.ans).some(a=>Array.isArray(a)&&a.slice(n).some(x=>x)))ask(T.askTeams(st.teams.length-n),T.del,go,()=>{e.target.value=String(st.teams.length)});else go()};
 $('nAns').onchange=e=>{snap();st.nAns=+e.target.value;[st.trialQ,...st.questions].forEach(q=>{if(q.good>st.nAns)q.good=1});save();renderSetup()};
+$('bankLv').onchange=e=>{if(e.target.value)loadBank(e.target.value)};
 $('labS').onchange=e=>{st.labStyle=e.target.value;save();renderSetup()};
 $('pts').onchange=e=>{st.pts=+e.target.value;save()};
 $('timer').onchange=e=>{st.timer=+e.target.value;save()};
@@ -732,7 +818,7 @@ function openIo(mode){const io=$('io'),tx=$('ioText');$('ioMsg').textContent='';
   $('ioCopy').style.display=mode==='bk'?'':'none';$('ioGo').style.display=mode==='bk'?'none':'';
   tx.readOnly=mode==='bk';
   tx.value=mode==='bk'?JSON.stringify({app:'grand-quiz',v:1,teams:st.teams.map(t=>t.name),pts:st.pts,timer:st.timer,
-    labStyle:st.labStyle,nAns:NQ(),trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,a3:st.trialQ.a3||'',a4:st.trialQ.a4||'',n:NQ(st.trialQ),good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,a3:q.a3||'',a4:q.a4||'',n:NQ(q),good:q.good,mark:q.mark??null,stop:q.stop??null}))}):'';
+    labStyle:st.labStyle,nAns:NQ(),trialQ:{q:st.trialQ.q,a1:st.trialQ.a1,a2:st.trialQ.a2,a3:st.trialQ.a3||'',a4:st.trialQ.a4||'',n:NQ(st.trialQ),good:st.trialQ.good,mark:st.trialQ.mark??null,stop:st.trialQ.stop??null},questions:st.questions.map(q=>({q:q.q,a1:q.a1,a2:q.a2,a3:q.a3||'',a4:q.a4||'',n:NQ(q),good:q.good,pic:q.pic||null,mark:q.mark??null,stop:q.stop??null}))}):'';
   io.classList.add('show');if(mode==='bk')tx.select();else tx.focus()}
 const ioMsg=(t,ok)=>{const m=$('ioMsg');m.textContent=t;m.className='msg '+(ok?'ok':'ko')};
 $('bkBtn').onclick=()=>openIo('bk');
@@ -743,7 +829,7 @@ $('ioCopy').onclick=()=>{const tx=$('ioText');tx.select();
 $('ioGo').onclick=()=>{let d;try{d=JSON.parse($('ioText').value.trim())}catch(e){return ioMsg(T.bad,0)}
   if(!d||d.app!=='grand-quiz'||!Array.isArray(d.questions)||!d.questions.length)return ioMsg(T.bad,0);
   snap();const old=st.questions;
-  st.questions=d.questions.slice(0,100).map((q,i)=>({id:old[i]?old[i].id:uid(),q:String(q.q??''),a1:String(q.a1??''),a2:String(q.a2??''),a3:String(q.a3??''),a4:String(q.a4??''),n:NQ(q),good:Math.min(NQ(q),Math.max(1,+q.good||1)),mark:typeof q.mark==='number'?q.mark:null,stop:typeof q.stop==='number'?q.stop:null}));
+  st.questions=d.questions.slice(0,100).map((q,i)=>({id:old[i]?old[i].id:uid(),q:String(q.q??''),a1:String(q.a1??''),a2:String(q.a2??''),a3:String(q.a3??''),a4:String(q.a4??''),n:NQ(q),pic:typeof q.pic==='string'?q.pic:null,good:Math.min(NQ(q),Math.max(1,+q.good||1)),mark:typeof q.mark==='number'?q.mark:null,stop:typeof q.stop==='number'?q.stop:null}));
   old.slice(st.questions.length).forEach(q=>{delVid(q.id);delAud(q.id)});
   if(Array.isArray(d.teams)){setTeams(Math.min(10,Math.max(2,d.teams.length)));d.teams.slice(0,10).forEach((n,i)=>{st.teams[i].name=String(n??'')})}
   if([1,2,5,10].includes(+d.pts))st.pts=+d.pts;
@@ -804,7 +890,7 @@ const parseT=v=>{v=String(v).trim();if(!v)return null;const p=v.split(/[:.,]/).m
 function theatre(s){s.classList.add('theatre');try{const d=document;if(!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const s=$('stage');if(s)s.classList.remove('theatre')}});
 function renderStage(q){clearTimer();const s=$('stage');
-  if(st.phase==='film'){const v=vids[q.id];const rp=replay;replay=null;
+  if(st.phase==='film'){const v=media(q);const rp=replay;replay=null;
     if(!v){intro=!rp;phase(rp?rp.back:'vote');return}
     const backLbl=rp?T.backQ:T.toVote,goBack=()=>{if(!rp)intro=true;phase(rp?rp.back:'vote');if(rp&&rp.back==='reveal'&&st.music&&!loopT)afterMusic()};
     if(v.img){s.innerHTML=`<div class="vwrap"><img class="still" id="still" src="${v.url}" alt=""><button class="thx" id="thx" aria-label="✕">✕</button></div>
@@ -834,7 +920,7 @@ function renderStage(q){clearTimer();const s=$('stage');
       ${Array.from({length:NQ(q)},(_,j)=>j+1).map(k=>`<div class="opt o${k}${cls(k)}" style="--k:${k-1}"><span class="big"><small>${T.ans}</small><b class="L${k}">${LB(k)}</b></span><span class="t" dir="auto">${esc(AQ(q,k))}</span></div>`).join('')}
     </div>
     <div class="acts">
-      ${vids[q.id]?`<button class="ctl" id="again">${vids[q.id].img?T.againImg:T.again}</button>`:''}
+      ${media(q)?`<button class="ctl" id="again">${media(q).img?T.againImg:T.again}</button>`:''}
       ${vids[q.id]&&!vids[q.id].img&&q.mark!=null?`<button class="ctl" id="againMark">${T.replayMark}</button>`:''}
       ${rev&&vids[q.id]&&!vids[q.id].img&&q.stop!=null?`<button class="ctl" id="seeRest">${T.seeRest}</button>`:''}
       ${rev?`<button class="main" id="next">${st.trial?T.endTrial:st.cur<st.questions.length-1?T.next:T.toFinal}</button>`
