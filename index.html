@@ -162,6 +162,12 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
 @keyframes growShrink{0%{opacity:0;transform:scale(.15)}16%{opacity:1;transform:scale(1.06)}22%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.15)}}
 @media(max-width:900px){.welcome .side{display:none}}
 .fsub{text-align:center;font-size:clamp(22px,2.6vw,34px);font-weight:700;color:var(--soft);margin:0}
+.box.help{max-width:760px;max-height:88vh;display:flex;flex-direction:column;text-align:start;padding:20px 22px}
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.hhead h2{margin:0;font-size:26px}
+.hlang{display:flex;gap:8px;margin:10px 0 6px}.hlang .tab{min-height:40px;font-size:16px}
+.hbody{overflow:auto;padding-inline-end:6px;font-size:16px;line-height:1.55}
+.hbody h3{font-size:19px;margin:16px 0 4px}.hbody ol,.hbody ul{margin:4px 0;padding-inline-start:22px}.hbody li{margin:3px 0}
+.hbody b{color:var(--ink)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:5}
 .modal.show{display:grid}
 .box{background:var(--panel);color:var(--ink);border-radius:20px;padding:24px;max-width:400px;text-align:center}
@@ -216,6 +222,7 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <button class="tab" id="tab-game" data-t="play"></button>
   <button class="tab" id="openW" data-t="openW"></button>
   <div class="vol"><button class="ctl" id="mute" aria-label="Volume">🔊</button><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"></div>
+  <button class="ctl" id="help" aria-label="?" style="min-width:48px;padding:0;font-size:22px">❓</button>
   <button class="ctl" id="fs" data-t="fs"></button>
 </nav>
 
@@ -310,6 +317,10 @@ nav h1{margin:0;margin-inline-end:auto;font-size:clamp(24px,3vw,40px);line-heigh
   <video id="pvVid" controls playsinline preload="metadata" style="width:100%;max-height:55vh;border-radius:12px;background:#000;display:block;margin-bottom:12px"></video>
   <p class="msg ok" id="pvInfo"></p>
   <div><button class="main" id="pvMark" data-t="markBtn"></button><button class="main" id="pvStop" data-t="stopBtn"></button><button class="ctl" id="pvTest" data-t="pvTest"></button><button class="ctl" id="pvClear" data-t="pvClear"></button><button class="ctl" id="pvClose" data-t="close"></button></div></div></div>
+<div class="modal" id="hp"><div class="box wide help" role="dialog" aria-modal="true">
+  <div class="hhead"><h2 id="hpT"></h2><button class="ctl" id="hpX" aria-label="✕" style="min-width:48px;padding:0">✕</button></div>
+  <div class="hlang"><button class="tab" id="hpHe">עברית</button><button class="tab" id="hpFr">Français</button></div>
+  <div id="hpBody" class="hbody"></div></div></div>
 <div class="modal" id="modal"><div class="box"><p id="mtext"></p><div><button class="ctl" id="mno" data-t="no"></button><button class="no" id="myes"></button></div></div></div>
 
 <script>
@@ -383,6 +394,48 @@ function loadVids(){return new Promise(res=>{if(!db)return res();try{const r=db.
 
 /* modal */
 let onYes=null;
+const HELP={he:{t:'❓ איך משחקים',b:`<h3>🎯 עיקרון המשחק</h3><p>לכל שאלה: צופים בסרטון, הקבוצות מרימות שלט <b>א</b> או <b>ב</b>, מסמנים את התשובה של כל קבוצה, ואז חושפים את התשובה הנכונה. תשובה נכונה = נקודות.</p>
+<h3>🛠️ הכנה (לשונית „הכנה”)</h3><ol>
+<li><b>קבוצות</b>: מספר הקבוצות (2–10), שמות, נקודות לתשובה נכונה וזמן הצבעה.</li>
+<li><b>מסך פתיחה</b>: כותרת, מספר גדול ושורה מתחת. <b>📷</b> טעינת תמונות מהמחשב (שם הקובץ מתחיל בשנה, ‎_cote לתמונות של הצדדים).</li>
+<li><b>שאלה 0</b>: שאלת ניסיון ללימוד המשחק – לא נספרת.</li>
+<li><b>לכל שאלה</b>: טקסט, תשובה א ו־ב, התשובה הנכונה, <b>🎬 סרטון</b> (MP4), <b>🎤 הקלטה</b> של השאלה, <b>עצירת הסרטון</b> (לפני שרואים את התשובה) ו<b>רגע מפתח</b> (לצפייה חוזרת). הכפתור 📍 עוזר לסמן את הרגעים.</li>
+<li><b>💾 גיבוי</b> שומר את השאלות כטקסט; <b>📥 שחזור</b> מחזיר אותן בכל מחשב. הסרטונים והתמונות נשארים במחשב ולא בגיבוי.</li></ol>
+<h3>▶️ במהלך המשחק</h3><ol>
+<li><b>🕎 מסך פתיחה</b> עם מוזיקה → <b>🕯️ שאלת ניסיון</b> או <b>מתחילים!</b></li>
+<li><b>1 · סרטון</b>: לוחצים ▶ – הסרטון במסך מלא ונעצר לבד בנקודת העצירה.</li>
+<li><b>2 · הצבעה</b>: סביבון, מוזיקה, השאלה מוקראת והשעון רץ. הקבוצות מרימות שלט; לוחצים <b>א</b> או <b>ב</b> מתחת לכל קבוצה.</li>
+<li><b>3 · תשובה</b>: „חשיפת התשובה הנכונה” – מתח, תרועה והנקודות מתווספות.</li>
+<li><b>לראות את ההמשך</b> מראה את סוף הסרטון; „השאלה הבאה” ממשיך. אחרי השאלה האחרונה – הדירוג הסופי 🏆.</li></ol>
+<h3>🧭 כפתורים שימושיים</h3><ul>
+<li><b>→ הקודמת / הבאה ←</b>: מעבר בין שאלות. אפשר ללחוץ גם על השלבים 1·2·3.</li>
+<li><b>↷ ביטול</b>: מבטל את הפעולה האחרונה. אפשר גם ללחוץ על האות השנייה כדי לתקן קבוצה.</li>
+<li><b>🔊</b> עוצמת קול / השתקה, <b>⛶</b> מסך מלא, <b>Esc</b> יוצא מהסרטון.</li>
+<li><b>משחק חדש</b> (בהכנה) מאפס את הניקוד ושומר את השאלות.</li></ul>
+<h3>💡 טיפים</h3><ul><li>להכין הכול <b>באותו מחשב ובאותו דפדפן</b> של המשחק.</li><li>לעשות סיבוב ניסיון לפני האירוע.</li></ul>`},fr:{t:'❓ Mode d’emploi',b:`<h3>🎯 Le principe</h3><p>Pour chaque question : on regarde le film, les équipes lèvent le carton <b>א</b> ou <b>ב</b>, vous notez la réponse de chaque équipe, puis vous révélez la bonne réponse. Bonne réponse = points.</p>
+<h3>🛠️ Préparer (onglet « הכנה »)</h3><ol>
+<li><b>Équipes</b> : nombre (2 à 10), noms, points par bonne réponse, temps de vote.</li>
+<li><b>Écran d’ouverture</b> : titre, grand chiffre, ligne du dessous. <b>📷</b> charge les photos depuis l’ordinateur (nom commençant par l’année, « _cote » pour les colonnes).</li>
+<li><b>Question 0</b> : question d’essai pour apprendre le jeu, elle ne compte pas.</li>
+<li><b>Chaque question</b> : texte, réponses א et ב, bonne réponse, <b>🎬 film</b> (MP4), <b>🎤 enregistrement</b>, <b>arrêt du film</b> (avant qu’on voie la réponse) et <b>moment clé</b> (pour revoir). Le bouton 📍 aide à marquer ces moments.</li>
+<li><b>💾 Sauvegarde</b> copie les questions en texte ; <b>📥 Restaurer</b> les remet sur n’importe quel ordinateur. Films et photos restent sur l’ordinateur, pas dans la sauvegarde.</li></ol>
+<h3>▶️ Pendant le jeu</h3><ol>
+<li><b>🕎 Écran d’ouverture</b> en musique → <b>🕯️ Question d’essai</b> ou <b>C’est parti !</b></li>
+<li><b>1 · Film</b> : cliquez ▶, le film passe en plein écran et s’arrête seul au point d’arrêt.</li>
+<li><b>2 · Vote</b> : toupie, musique, question lue, chrono. Les équipes lèvent leur carton ; cliquez <b>א</b> ou <b>ב</b> sous chaque équipe.</li>
+<li><b>3 · Réponse</b> : « Révéler la bonne réponse » – suspense, fanfare, les points s’ajoutent.</li>
+<li><b>Voir la suite</b> montre la fin du film ; « Question suivante » continue. Après la dernière : le classement final 🏆.</li></ol>
+<h3>🧭 Boutons utiles</h3><ul>
+<li><b>Précédente / Suivante</b> : changer de question. On peut aussi cliquer sur les étapes 1·2·3.</li>
+<li><b>↷ Annuler</b> : défait la dernière action. Pour corriger une équipe, cliquez simplement l’autre lettre.</li>
+<li><b>🔊</b> volume / muet, <b>⛶</b> plein écran, <b>Échap</b> sort du film.</li>
+<li><b>Nouvelle partie</b> (dans la préparation) remet les scores à zéro et garde les questions.</li></ul>
+<h3>💡 Conseils</h3><ul><li>Tout préparer <b>sur le même ordinateur et le même navigateur</b> que le jeu.</li><li>Faire une partie d’essai avant la fête.</li></ul>`}};
+function openHelp(l){const h=HELP[l];$('hpT').textContent=h.t;const b=$('hpBody');b.innerHTML=h.b;b.dir=l==='he'?'rtl':'ltr';b.scrollTop=0;
+  $('hpHe').classList.toggle('on',l==='he');$('hpFr').classList.toggle('on',l==='fr');$('hp').classList.add('show')}
+$('help').onclick=()=>openHelp(st.lang);$('hpHe').onclick=()=>openHelp('he');$('hpFr').onclick=()=>openHelp('fr');
+$('hpX').onclick=()=>$('hp').classList.remove('show');$('hp').addEventListener('click',e=>{if(e.target.id==='hp')$('hp').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hp').classList.remove('show')});
 let onNo=null;
 function ask(text,yes,fn,no){$('mtext').textContent=text;$('myes').textContent=yes;onYes=fn;onNo=no||null;$('modal').classList.add('show')}
 $('mno').onclick=()=>{$('modal').classList.remove('show');onNo&&onNo();onNo=null};
